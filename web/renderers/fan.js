@@ -84,13 +84,8 @@ function tickClock() {
 setInterval(tickClock, 1000); tickClock();
 
 // ------------------------------------------------------------ menú principal
-// Posiciones medidas del video (coordenadas 1920x1080): centro x, y, rotación, ancho objetivo
-const SLOTS = [
-  { x: 1270, y: 125, r: -20, w: 360 }, { x: 1385, y: 240, r: -14, w: 350 },
-  { x: 1545, y: 345, r: -10, w: 500 }, { x: 1650, y: 485, r: -7,  w: 470 },
-  { x: 1470, y: 640, r: 8,   w: 590 }, { x: 1610, y: 765, r: 8,   w: 580 },
-  { x: 1600, y: 885, r: 12,  w: 470 }, { x: 1530, y: 1000, r: 14, w: 410 }
-];
+// Slots (coordenadas 1920x1080): centro x, y, rotación, ancho objetivo
+const SLOTS = C.slots;   // posiciones/inclinación: vienen del preset (preset.json → slots)
 const itemsEl = $("#items"); const itemEls = [];
 function buildMenu() {
   itemsEl.innerHTML = ""; itemEls.length = 0;
@@ -170,8 +165,21 @@ function activate() {
   const it = entries[sel].tabs[tab].items[lsel];
   sOk();
   toast(it.cmd ? `▶ ${it.name}  (${it.cmd})` : it.name);
-  // La app real ejecutará it.cmd aquí (Tauri / AutoHotkey).
+  // Dentro de Tauri se lanza de verdad; en el navegador solo se muestra el aviso.
+  const tauri = window.__TAURI__;
+  if (it.cmd && tauri && tauri.core) {
+    tauri.core.invoke("launch", { cmd: it.cmd }).catch(err => toast("✖ " + err));
+  }
 }
+
+// F11: pantalla completa (solo en la app Tauri; en el navegador lo hace el propio navegador).
+addEventListener("keydown", async e => {
+  const tauri = window.__TAURI__;
+  if (e.key !== "F11" || !tauri || !tauri.window) return;
+  e.preventDefault();
+  const w = tauri.window.getCurrentWindow();
+  w.setFullscreen(!(await w.isFullscreen()));
+});
 
 // ------------------------------------------------------------ transiciones (wipe)
 const wipeEl = $("#wipe");

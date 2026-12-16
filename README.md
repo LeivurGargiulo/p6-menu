@@ -4,7 +4,12 @@ Réplica de la UI **"Persona 6 UI – Psychedelic Main Menu"** (concepto fanmade
 **sin el personaje**. Es solo HTML/CSS/JS: no hay que instalar nada.
 
 ## Probarlo
-Abre `index.html` con **Chrome, Brave o Firefox** (doble clic). Funciona a pantalla completa con **F11**.
+```
+npm install
+npm run web        # → http://localhost:1420  (Chrome, Brave o Firefox; F11 = pantalla completa)
+```
+Ya **no** se puede abrir con doble clic: el navegador bloquea `fetch()` de los JSON en `file://`.
+La app de escritorio (Tauri) no tiene ese límite: `npx tauri dev`.
 
 | Tecla | Acción |
 |---|---|
@@ -16,10 +21,11 @@ Abre `index.html` con **Chrome, Brave o Firefox** (doble clic). Funciona a panta
 | `M` | Reaccionar al **audio real** de una pestaña (elige la pestaña y marca "Compartir audio") |
 | `N` | Volver al audio simulado |
 
-## Personalizar
-Todo en `config.js`: entradas, textos, colores, listas, fondo (`background`), idioma de fecha (`locale`) y sonidos (`sfx`).
-Las posiciones/inclinación de las 8 entradas están en `SLOTS` dentro de `app.js`.
-Modo captura para pruebas: `index.html?screen=menu&entry=2&still=1` o `?screen=list&entry=1&row=2&still=1`.
+## Presets y personalización
+- `web/user.json` — **lo del usuario**: preset activo, idioma, sonidos y las entradas/apps del menú. Cambiar de preset no lo toca.
+- `web/presets/<id>/` — **el aspecto**: `preset.json` (renderer, paleta, fondo, posiciones de las entradas), `style.css` y sus fuentes.
+- `web/renderers/<nombre>.js` — el motor de diseño que un preset elige (`fan` = abanico psicodélico P6).
+- Probar otro preset sin tocar `user.json`: `?preset=<id>`. Modo captura: `?screen=menu&entry=2&still=1` o `?screen=list&entry=1&row=2&still=1`.
 
 ## Qué es de verdad y qué es demo
 - Las entradas hoy **solo muestran un aviso** ("▶ Firefox (firefox)"); no lanzan nada. Eso lo hace la app de la fase 2 con el campo `cmd`.
@@ -33,7 +39,10 @@ Modo captura para pruebas: `index.html?screen=menu&entry=2&still=1` o `?screen=l
 - Fuente: **Bagel Fat One** (SIL OFL 1.1) — ver `fonts/OFL.txt`.
 
 ## Hoja de ruta
-1. ✅ Prototipo web (esta carpeta)
-2. Tauri (MIT/Apache): ventana sin bordes por monitor, lanzar apps, búsqueda, fondo = wallpaper difuminado
-3. AutoHotkey v2: la tecla Win abre este menú · audio por proceso (solo Firefox/Chrome/Brave) · pausa al jugar
-4. Instalador + inicio automático; luego reemplazo de la barra de tareas
+Decisión (dic 2026): **app superpuesta**, no reemplazo del shell. Debe respetar la barra de tareas, abrir en el monitor derecho
+(ocupando el área de trabajo, sin taparla) y desinstalarse como cualquier programa. Reemplazar el shell queda como opción futura.
+1. ✅ Prototipo web
+2. ✅ Envoltorio Tauri + comando `launch` (apps, URIs `ms-settings:`, energía) · ✅ formato de presets (preset 1: P6 psicodélico)
+3. Presets nuevos: P3 Reload (azul/diagonal), P4 Revival (amarillo/texto gigante), Aperture (HUD ámbar)
+4. Ventana por monitor y área de trabajo · ecualizador · widgets (música, clima, fecha, notas) · modo noche · español
+5. GUI de preferencias con vista previa en vivo · instalador + desinstalador

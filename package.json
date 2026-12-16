@@ -1,0 +1,13 @@
+{
+  "name": "p6-menu",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "web": "http-server web -p 1420 -c-1 -s"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "http-server": "^14.1.1"
+  }
+}
