@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>P6 Menu — prototipo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="tint"></div>
+  <canvas id="fx"></canvas>
+
+  <!-- HUD: lo que se ve "en reposo" -->
+  <section id="hud" class="screen">
+    <div class="datebadge">
+      <div class="db-back"></div><div class="db-pink"></div>
+      <div class="db-date" id="hudDate">06/12</div>
+      <div class="db-dow" id="hudDow">WED</div>
+      <div class="db-time" id="hudTime">Daytime</div>
+    </div>
+    <div class="hints" id="hudHints">
+      <span><b>Space</b> Menu</span><span><b>M</b> Audio (tab)</span><span><b>N</b> Audio (sim)</span>
+    </div>
+  </section>
+
+  <!-- Menú principal -->
+  <section id="menu" class="screen">
+    <div class="clock"><div id="clkTime">12:00</div><div id="clkDate">WED 06/12</div></div>
+    <div id="items"></div>
+  </section>
+
+  <!-- Lista -->
+  <section id="list" class="screen">
+    <div class="ltitle" id="lTitle"></div>
+    <div class="ltabs" id="lTabs"></div>
+    <div id="rows"></div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <div id="wipe"></div>
+  <div id="toast"></div>
+  <div class="keys" id="keys"></div>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
