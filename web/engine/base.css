@@ -1,0 +1,132 @@
+/* Estructura común de todos los presets. Lo que cambia entre temas son VARIABLES (preset.json → "theme"),
+   más las reglas extra que cada preset añada en su style.css. Valores por defecto = un tema neutro oscuro. */
+:root{
+  --font:system-ui,"Segoe UI",sans-serif;
+  --ink:#fff;                 /* texto principal */
+  --ink-sel:#ff3d8b;          /* entrada seleccionada del menú */
+  --dark:#1b1b24;             /* color oscuro de apoyo (sombras duras, texto sobre claro) */
+  --bg-base:#14141c;          /* fondo del preset (cualquier valor de "background") */
+  --tint:transparent; --tint-menu:0; --tint-menu-bg:0;  /* velo de color sobre el fondo en el menú (con/sin fondo propio) */
+  --bg-blur:0px; --bg-blur-bg:0px; --bg-sat:1;
+  --item-shadow:3px 4px 0 rgba(0,0,0,.35); --item-sel-shadow:4px 5px 0 rgba(0,0,0,.4);
+  --item-weight:normal; --item-spacing:0; --item-case:none;
+  --desc-c:#8ad; --desc-size:.24em;
+  --clock-c:var(--ink); --clock-shadow:6px 6px 0 rgba(0,0,0,.35); --clock-size:250px; --clock-rot:-7deg;
+  --date-c:var(--ink); --date-shadow:4px 4px 0 rgba(0,0,0,.35); --wx-c:var(--ink); --wx-shadow:3px 3px 0 rgba(0,0,0,.35);
+  --title-c:var(--ink); --title-shadow:5px 6px 0 rgba(0,0,0,.4); --title-size:128px; --title-rot:-4deg;
+  --tab-bg:rgba(255,255,255,.9); --tab-bd:var(--dark); --tab-c:var(--dark); --tab-radius:40px; --tab-rot:-2deg;
+  --row-c:var(--ink); --row-shadow:3px 3px 0 rgba(0,0,0,.45); --row-radius:36px 30px 40px 28px/30px 36px 28px 40px; --row-size:40px;
+  --row-sel-bg:#fff; --row-sel-bd:var(--ink-sel); --row-sel-c:var(--dark); --row-sel-shadow:0 0 0 4px #fff,5px 6px 0 rgba(0,0,0,.4);
+  --ic-bd:#fff; --ic-radius:50%;
+  --detail-shadow:6px 7px 0 rgba(0,0,0,.4); --detail-sub-c:var(--ink); --detail-rot:5deg; --big-bd:#fff; --big-radius:50%;
+  --key-bg:#fff; --key-c:var(--dark); --key-shadow:3px 3px 0 rgba(0,0,0,.5);
+  --toast-bg:#fff; --toast-c:var(--dark); --toast-bd:var(--ink-sel);
+  --beat:0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:var(--font);color:var(--ink);user-select:none}
+
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#222}
+#bg,#tint,#fx{position:absolute;inset:0;width:100%;height:100%}
+#ui{position:absolute;left:var(--ox,0px);top:var(--oy,0px);width:1920px;height:1080px}
+#bg{background:var(--bg-base);background-size:cover;background-position:center;transition:filter .4s}
+#tint{background:var(--tint);opacity:0;transition:opacity .3s;pointer-events:none}
+body[data-screen="menu"] #tint{opacity:var(--tint-menu)}
+body.has-bg[data-screen="menu"] #tint{opacity:var(--tint-menu-bg)}   /* con fondo propio: velo suave para que se vea la imagen */
+body[data-screen="menu"] #bg{filter:blur(var(--bg-blur)) saturate(var(--bg-sat))}
+body.has-bg[data-screen="menu"] #bg{filter:blur(var(--bg-blur-bg)) saturate(var(--bg-sat))}
+body[data-screen="list"] #bg,body[data-screen="list"] #tint{opacity:var(--list-bg,0)}   /* en la lista el fondo propio no se ve, salvo que el preset lo pida */
+#fx{pointer-events:none}
+
+.screen{position:absolute;inset:0;display:none}
+body[data-screen="hud"]  #hud{display:block}
+body[data-screen="menu"] #menu{display:block}
+body[data-screen="list"] #list{display:block}
+
+/* ---------------- MENÚ ---------------- */
+.clock{position:absolute;left:70px;bottom:60px;transform:rotate(var(--clock-rot));transform-origin:left bottom}
+#clkExtra{position:absolute;left:14px;bottom:100%;margin-bottom:6px;font-size:40px;line-height:1.2;color:var(--wx-c);text-shadow:var(--wx-shadow);white-space:nowrap}
+#clkExtra>div:empty{display:none}
+#clkTime{font-size:var(--clock-size);line-height:.9;color:var(--clock-c);text-shadow:var(--clock-shadow);letter-spacing:-4px}
+#clkDate{font-size:80px;margin-top:6px;color:var(--date-c);text-shadow:var(--date-shadow);padding-left:14px}
+
+#items{position:absolute;inset:0}
+.item{
+  position:absolute;left:0;top:0;white-space:nowrap;line-height:1;cursor:pointer;
+  --r:0deg;--s:1;--x:0px;--y:0px;
+  transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(var(--r)) scale(calc(var(--s) * (1 + var(--beat)*.045)));
+  text-shadow:var(--item-shadow);font-weight:var(--item-weight);letter-spacing:var(--item-spacing);text-transform:var(--item-case);
+  transition:color .12s,opacity .3s;
+  opacity:0;
+}
+.item.in{opacity:1;animation:slidein .45s cubic-bezier(.2,.9,.25,1.15) backwards;animation-delay:calc(var(--k) * 45ms)}
+@keyframes slidein{from{opacity:0;translate:340px 0}to{opacity:1;translate:0 0}}
+/* "Respirar" de las letras: una sola variable --ph (fase, rad) que actualiza el bucle ~12 veces/s; cada letra se desfasa con su --i. */
+.item .L{display:inline-block;--p:calc(var(--ph,0) - var(--i) * .556);
+  transform:translateY(calc((1 - cos(var(--p))) * -.0225em)) rotate(calc(cos(var(--p)) * var(--bob-rot,-1.6deg)))}
+.item.sel{color:var(--ink-sel);--s:1.09;text-shadow:var(--item-sel-shadow);z-index:3}
+.item .d{
+  position:absolute;right:-4%;top:-.62em;font-size:var(--desc-size);letter-spacing:.06em;color:var(--desc-c);
+  text-shadow:none;opacity:0;transition:opacity .2s;transform:rotate(-2deg);font-weight:normal
+}
+.item.sel .d{opacity:1}
+
+/* ---------------- LISTA ---------------- */
+.ltitle{position:absolute;left:60px;top:46px;font-size:var(--title-size);line-height:.92;color:var(--title-c);text-shadow:var(--title-shadow);transform:rotate(var(--title-rot));transform-origin:left top}
+.ltabs{position:absolute;left:700px;top:160px;font-size:42px;display:flex;align-items:center;gap:18px;color:var(--tab-c);
+  background:var(--tab-bg);border:5px solid var(--tab-bd);border-radius:var(--tab-radius);padding:4px 26px 8px;transform:rotate(var(--tab-rot))}
+.ltabs i{font-style:normal;font-size:24px;background:var(--tab-c);color:var(--tab-bg);border-radius:8px;padding:0 10px}
+.ltabs .t{opacity:.45}.ltabs .t.on{opacity:1}
+#rows{position:absolute;inset:0}
+.row{
+  position:absolute;left:0;top:0;width:560px;height:58px;display:flex;align-items:center;gap:16px;padding:0 24px;
+  font-size:var(--row-size);color:var(--row-c);text-shadow:var(--row-shadow);cursor:pointer;
+  transform:translate(var(--x),var(--y)) rotate(var(--r));border-radius:var(--row-radius);
+  border:5px solid transparent;opacity:0;
+}
+.row.in{opacity:1;animation:rowin .35s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:calc(var(--k) * 38ms)}
+@keyframes rowin{from{opacity:0;translate:-220px 0}to{opacity:1;translate:0 0}}
+.row .ic{width:34px;height:34px;border-radius:var(--ic-radius);border:4px solid var(--ic-bd);flex:none;box-shadow:2px 3px 0 rgba(0,0,0,.4)}
+.row .nm{flex:1;white-space:nowrap}
+.row .vl{font-size:34px}
+.row.sel{background:var(--row-sel-bg);border-color:var(--row-sel-bd);color:var(--row-sel-c);text-shadow:none;
+  box-shadow:var(--row-sel-shadow);scale:calc(1.05 + var(--beat)*.03);z-index:2}
+.detail{position:absolute;right:90px;top:330px;width:640px;text-align:center;transform:rotate(var(--detail-rot))}
+.detail .big{width:230px;height:230px;border-radius:var(--big-radius);margin:0 auto 24px;border:14px solid var(--big-bd);box-shadow:8px 10px 0 rgba(0,0,0,.25);
+  scale:calc(1 + var(--beat)*.08)}
+.detail .nm{font-size:96px;line-height:1;text-shadow:var(--detail-shadow)}
+.detail .sub{font-size:40px;margin-top:14px;color:var(--detail-sub-c);text-shadow:3px 4px 0 rgba(0,0,0,.35)}
+
+/* ---------------- TRANSICIÓN / AVISO / TECLAS ---------------- */
+#wipe{position:absolute;inset:0;pointer-events:none;z-index:50}
+#wipe .line{position:absolute;left:0;right:0;top:calc(50% - 4px);height:8px;background:var(--wipe-line,var(--ink-sel));transform:scaleX(0);transform-origin:left}
+#wipe .band{position:absolute;left:0;right:0;transform:scaleY(0)}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%) rotate(-2deg);font-size:44px;background:var(--toast-bg);color:var(--toast-c);
+  padding:8px 44px 14px;border-radius:44px;border:6px solid var(--toast-bd);box-shadow:6px 7px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1}
+.keys{position:absolute;right:40px;bottom:26px;font-size:28px;display:flex;gap:26px;z-index:40;text-shadow:var(--key-shadow)}
+.keys b{background:var(--key-bg);color:var(--key-c);padding:0 12px;border-radius:10px;margin-right:8px;text-shadow:none}
+body[data-screen="menu"] .keys{display:none}
+
+/* Capas del compositor: transform/scale (respirar, latido) se resuelven en la GPU sin repintar el texto. */
+.item,.item .L{will-change:transform}
+.row{will-change:transform,scale}
+.detail .big{will-change:scale}
+
+/* interruptores de rendimiento (panel de desarrollo, teclas 1-5) */
+.off-bob .item .L{transform:none!important}
+.off-blur #bg{filter:none!important}
+.off-shadow *{text-shadow:none!important}
+
+/* modo captura (?still=1) */
+.still .item.in,.still .row.in{animation:none}
+.still .item .L{transform:none}
+.still *{transition:none!important}
+
+/* botón de preferencias (solo dentro de la app) */
+#prefsBtn{position:absolute;right:28px;top:22px;width:56px;height:56px;border-radius:50%;border:4px solid var(--ink);
+  background:rgba(0,0,0,.35);color:var(--ink);font-size:30px;line-height:1;cursor:pointer;z-index:5;
+  box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .15s,background .15s}
+#prefsBtn:hover{transform:rotate(60deg) scale(1.08);background:var(--ink-sel)}
+#prefsBtn[hidden]{display:none}
+body[data-screen="list"] #prefsBtn{display:none}
