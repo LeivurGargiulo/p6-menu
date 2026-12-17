@@ -1,0 +1,410 @@
+{
+  "id": "p4-revival",
+  "name": "P4 Revival",
+  "description": "Amarillo y turquesa, texto gigante",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "100 900",
+    "style": "normal"
+  },
+  "palette": {
+    "yellow": "#ffd21f",
+    "orange": "#ff9e1b",
+    "cyan": "#10c4e6",
+    "deep": "#0a6e87",
+    "ink": "#1c1410",
+    "white": "#fffdf2",
+    "pink": "#ff5fa2"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#ffffff",
+    "ink-sel": "#ffd21f",
+    "dark": "#1c1410",
+    "bg-base": "#ffd21f",
+    "item-shadow": "6px 6px 0 #0a6e87",
+    "item-sel-shadow": "7px 7px 0 #1c1410",
+    "desc-c": "#1c1410",
+    "clock-c": "#1c1410",
+    "clock-shadow": "7px 7px 0 rgba(255,253,242,.9)",
+    "date-c": "#1c1410",
+    "date-shadow": "4px 4px 0 #fffdf2",
+    "wx-c": "#1c1410",
+    "wx-shadow": "3px 3px 0 #fffdf2",
+    "clock-rot": "-4deg",
+    "title-c": "#fffdf2",
+    "title-shadow": "6px 6px 0 #0a6e87",
+    "tab-bg": "#fffdf2",
+    "tab-bd": "#1c1410",
+    "tab-c": "#1c1410",
+    "tab-radius": "30px",
+    "row-c": "#1c1410",
+    "row-shadow": "2px 2px 0 #fffdf2",
+    "row-sel-bg": "#1c1410",
+    "row-sel-bd": "#fffdf2",
+    "row-sel-c": "#ffd21f",
+    "row-sel-shadow": "6px 6px 0 #0a6e87",
+    "detail-shadow": "6px 6px 0 #0a6e87",
+    "detail-sub-c": "#1c1410",
+    "key-c": "#1c1410",
+    "toast-c": "#1c1410",
+    "toast-bd": "#10c4e6",
+    "wipe-line": "#1c1410"
+  },
+  "background": "",
+  "wipe": {
+    "colors": [
+      "yellow",
+      "cyan",
+      "orange",
+      "white",
+      "yellow"
+    ]
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1460,
+        "y": 190,
+        "r": -5,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 360,
+        "r": 4,
+        "w": 760
+      },
+      {
+        "x": 1450,
+        "y": 530,
+        "r": -4,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 700,
+        "r": 5,
+        "w": 760
+      },
+      {
+        "x": 1460,
+        "y": 860,
+        "r": -4,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 1000,
+        "r": 3,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 140,
+  "sceneFps": 20,
+  "bob": true,
+  "beat": true,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "fill",
+        "color": "yellow"
+      },
+      {
+        "type": "rays",
+        "origin": [
+          380,
+          420
+        ],
+        "count": 28,
+        "spread": 360,
+        "angle": 0,
+        "width": 3.4,
+        "color": "white",
+        "alpha": 0.35,
+        "length": 2300,
+        "seed": 4
+      },
+      {
+        "type": "circles",
+        "items": [
+          {
+            "x": 380,
+            "y": 420,
+            "r": 300,
+            "color": "orange",
+            "line": 26,
+            "alpha": 0.5
+          },
+          {
+            "x": 380,
+            "y": 420,
+            "r": 480,
+            "color": "orange",
+            "line": 26,
+            "alpha": 0.4
+          },
+          {
+            "x": 380,
+            "y": 420,
+            "r": 660,
+            "color": "orange",
+            "line": 26,
+            "alpha": 0.3
+          }
+        ]
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                1080,
+                -100
+              ],
+              [
+                2100,
+                -100
+              ],
+              [
+                2100,
+                1200
+              ],
+              [
+                820,
+                1200
+              ]
+            ],
+            "color": "deep",
+            "alpha": 0.55
+          },
+          {
+            "pts": [
+              [
+                1130,
+                -100
+              ],
+              [
+                2100,
+                -100
+              ],
+              [
+                2100,
+                1200
+              ],
+              [
+                880,
+                1200
+              ]
+            ],
+            "color": "cyan",
+            "alpha": 1
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 40,
+        "colors": [
+          "orange",
+          "pink",
+          "white"
+        ],
+        "size": [
+          6,
+          14
+        ],
+        "shape": "diamond",
+        "vy": 18,
+        "vx": 10,
+        "sway": 18,
+        "alpha": 0.8
+      },
+      {
+        "type": "eq",
+        "color": "rgba(28,20,16,.22)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      }
+    ],
+    "list": [
+      {
+        "type": "fill",
+        "color": "yellow"
+      },
+      {
+        "type": "rays",
+        "origin": [
+          380,
+          420
+        ],
+        "count": 28,
+        "spread": 360,
+        "angle": 0,
+        "width": 3.4,
+        "color": "white",
+        "alpha": 0.35,
+        "length": 2300,
+        "seed": 4
+      },
+      {
+        "type": "circles",
+        "items": [
+          {
+            "x": 380,
+            "y": 420,
+            "r": 300,
+            "color": "orange",
+            "line": 26,
+            "alpha": 0.5
+          },
+          {
+            "x": 380,
+            "y": 420,
+            "r": 480,
+            "color": "orange",
+            "line": 26,
+            "alpha": 0.4
+          },
+          {
+            "x": 380,
+            "y": 420,
+            "r": 660,
+            "color": "orange",
+            "line": 26,
+            "alpha": 0.3
+          }
+        ]
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                1080,
+                -100
+              ],
+              [
+                2100,
+                -100
+              ],
+              [
+                2100,
+                1200
+              ],
+              [
+                820,
+                1200
+              ]
+            ],
+            "color": "deep",
+            "alpha": 0.55
+          },
+          {
+            "pts": [
+              [
+                1130,
+                -100
+              ],
+              [
+                2100,
+                -100
+              ],
+              [
+                2100,
+                1200
+              ],
+              [
+                880,
+                1200
+              ]
+            ],
+            "color": "cyan",
+            "alpha": 1
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 40,
+        "colors": [
+          "orange",
+          "pink",
+          "white"
+        ],
+        "size": [
+          6,
+          14
+        ],
+        "shape": "diamond",
+        "vy": 18,
+        "vx": 10,
+        "sway": 18,
+        "alpha": 0.8
+      }
+    ]
+  },
+  "list": {
+    "x0": 760,
+    "dx": 200,
+    "pow": 1.2,
+    "y0": 300,
+    "dy": 82,
+    "r0": -3,
+    "dr": 4
+  }
+}
