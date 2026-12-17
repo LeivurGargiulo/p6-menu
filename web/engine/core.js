@@ -159,6 +159,9 @@ function fitMenuText() {
   fs = Math.max(58, fs);
   itemEls.forEach((el, i) => {
     el.style.fontSize = fs + "px"; el.style.visibility = "";
+    // Que ningún título se salga de la pantalla (cualquier fuente/idioma): se desplaza lo justo hacia dentro. 1.1 = margen por el aumento al seleccionarlo.
+    const half = [...el.querySelectorAll(".L")].reduce((a, sp) => a + sp.offsetWidth, 0) / 2 * 1.1 + 28;
+    el.style.setProperty("--x", Math.max(half, Math.min(1920 - half, slotAt(i).x)) + "px");
   });
   if (wasHidden) $("#menu").style.display = "";
 }
@@ -171,6 +174,7 @@ function renderMenu(animate) {
 
 // ------------------------------------------------------------ lista
 const rowsEl = $("#rows");
+const LST = { x0: 660, dx: 330, pow: 1.6, y0: 272, dy: 76, r0: -2, dr: 3, ...(C.preset.list || {}) };
 function buildList(animate) {
   const e = entries[sel], t = e.tabs[tab];
   const [a, ...rest] = (e.title || "WHICH ITEM?").split(" ");
@@ -185,9 +189,9 @@ function buildList(animate) {
   t.items.forEach((it, i) => {
     const r = document.createElement("div"); r.className = "row"; r.style.setProperty("--k", i);
     const f = n > 1 ? i / (n - 1) : 0;
-    r.style.setProperty("--x", (660 - 330 * Math.pow(f, 1.6)) + "px");
-    r.style.setProperty("--y", (272 + i * 76) + "px");
-    r.style.setProperty("--r", (-2 + f * 3) + "deg");
+    r.style.setProperty("--x", (LST.x0 - LST.dx * Math.pow(f, LST.pow)) + "px");   // geometría de las filas: preset.json → list
+    r.style.setProperty("--y", (LST.y0 + i * LST.dy) + "px");
+    r.style.setProperty("--r", (LST.r0 + f * LST.dr) + "deg");
     r.innerHTML = `<span class="ic"></span><span class="nm"></span><span class="vl"></span>`;
     r.querySelector(".ic").style.background = it.icon || "#fff";
     r.querySelector(".nm").textContent = it.name; r.querySelector(".vl").textContent = valueOf(it);
@@ -238,6 +242,15 @@ function wipe(mid) {
   const runMid = () => { if (!midDone) { midDone = true; mid(); } };
   const end = () => { if (ended) return; ended = true; clearTimeout(guard); runMid(); wipeEl.getAnimations?.({ subtree: true }).forEach(a => a.cancel()); wipeEl.innerHTML = ""; busy = false; };
   guard = setTimeout(end, 2000);
+  const WIPE = C.preset.wipe || {};
+  if (WIPE.type === "fade") {                      // transición suave de un color (presets tranquilos)
+    const d = document.createElement("div"); d.style.cssText = "position:absolute;inset:0;background:" + (P[WIPE.color] || WIPE.color || "#000");
+    wipeEl.appendChild(d);
+    d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "forwards" }).onfinish = () => {
+      runMid(); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: "forwards" }).onfinish = end;
+    };
+    return;
+  }
   const line = document.createElement("div"); line.className = "line"; wipeEl.appendChild(line);
   const cols = BANDS(), bands = cols.map((c, i) => {
     const b = document.createElement("div"); b.className = "band"; b.style.background = c; b.style.top = (i * 20) + "%"; b.style.height = "20.5%";
@@ -402,6 +415,11 @@ addEventListener("mousemove", e => { mx = e.clientX / innerWidth - .5; my = e.cl
 
 // Escena del preset: capas por pantalla (preset.json → scene). Ver engine/layers.js
 const SC = C.preset.scene || {};
+const BEAT = C.preset.beat !== false;             // preset.json → beat:false = el texto no "late" con la música (más sereno y barato)
+const BOB = C.preset.bob !== false;               // preset.json → bob:false = letras quietas (más serenas y mucho más baratas)
+if (!BOB) document.body.classList.add("no-bob");
+const SCENE_FPS = Math.max(6, Math.min(FPS, +C.preset.sceneFps || FPS));   // preset.json → sceneFps (p. ej. 15 para ambientes tranquilos)
+let lastScene = -1e9;
 const noEq = l => l.type !== "eq" || EQ;   // widgets.equalizer=false quita la capa del ecualizador (no cuesta nada)
 const scenes = { menu: P6Layers.compose((SC.menu || []).filter(noEq), env), list: P6Layers.compose((SC.list || []).filter(noEq), env) };
 
@@ -423,13 +441,14 @@ function frame(ms) {
   const t = ms / 1000;
   pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06; env.pmx = pmx; env.pmy = pmy;
   pollAudio(t);
-  if (ms - lastPh > 80) { lastPh = ms; stage.style.setProperty("--ph", (t * 2 * Math.PI / 2.6).toFixed(2)); }   // fase del "respirar" de las letras (~12 Hz)
+  if (BOB && ms - lastPh > 80) { lastPh = ms; stage.style.setProperty("--ph", (t * 2 * Math.PI / 2.6).toFixed(2)); }   // fase del "respirar" de las letras (~12 Hz)
   const bv = audio.bass.toFixed(2);          // solo se toca la variable CSS si cambia (evita recalcular estilos)
-  if (bv !== lastBeat) { lastBeat = bv; stage.style.setProperty("--beat", bv); }
+  if (BEAT && bv !== lastBeat) { lastBeat = bv; stage.style.setProperty("--beat", bv); }
   const sc = scenes[screen];
   if (sc && !OFF.has("canvas")) {
     // Solo se vuelve a dibujar si hay capas con movimiento, o cambió el tamaño / la pantalla (escenas estáticas: coste cero)
-    if (sc.dynamic || dirty || screen !== lastScreen) {
+    if (dirty || screen !== lastScreen || (sc.dynamic && ms - lastScene >= 1000 / SCENE_FPS - 2)) {   // fondos lentos: se redibujan a menos fps que el texto
+      lastScene = ms;
       const tf = [scale * dpr, 0, 0, scale * dpr, ox * scale * dpr, oy * scale * dpr];
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(...tf);
       env.eq = EQ && !OFF.has("eq");

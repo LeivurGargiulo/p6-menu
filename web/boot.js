@@ -31,6 +31,11 @@
     window.P6_CONFIG = { ...user, background: bg, palette: { ...preset.palette, ...user.palette }, slots: preset.slots, preset };
 
     const load = (tag, attrs) => new Promise((res, rej) => { const n = document.createElement(tag); Object.assign(n, attrs); n.onload = res; n.onerror = () => rej(new Error("no se pudo cargar " + (attrs.href || attrs.src))); (tag === "link" ? document.head : document.body).appendChild(n); });
+    if (preset.font) {                                // @font-face a partir del preset (fuente propia en su carpeta)
+      const st = document.createElement("style");
+      st.textContent = `@font-face{font-family:"PresetFont";src:url("${base}${preset.font.file}");font-weight:${preset.font.weight || "100 900"};font-style:${preset.font.style || "normal"};font-display:block}`;
+      document.head.appendChild(st);
+    }
     await load("link", { rel: "stylesheet", href: "engine/base.css" });
     await load("link", { rel: "stylesheet", href: base + "style.css" }).catch(() => {});   // el CSS del preset es opcional
     await load("script", { src: "engine/layers.js" });

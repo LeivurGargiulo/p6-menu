@@ -114,7 +114,7 @@ body[data-screen="menu"] .keys{display:none}
 .detail .big{will-change:scale}
 
 /* interruptores de rendimiento (panel de desarrollo, teclas 1-5) */
-.off-bob .item .L{transform:none!important}
+.off-bob .item .L,.no-bob .item .L{transform:none!important}
 .off-blur #bg{filter:none!important}
 .off-shadow *{text-shadow:none!important}
 
