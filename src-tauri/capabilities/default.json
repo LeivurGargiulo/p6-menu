@@ -3,9 +3,12 @@
   "identifier": "default",
   "description": "enables the default permissions",
   "windows": [
-    "main"
+    "main",
+    "prefs"
   ],
   "permissions": [
-    "core:default"
+    "core:default",
+    "dialog:default",
+    "autostart:default"
   ]
 }

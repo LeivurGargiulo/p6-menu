@@ -90,7 +90,7 @@ body[data-screen="list"] #list{display:block}
 .row.in{opacity:1;animation:rowin .35s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:calc(var(--k) * 38ms)}
 @keyframes rowin{from{opacity:0;translate:-220px 0}to{opacity:1;translate:0 0}}
 .row .ic{width:34px;height:34px;border-radius:50%;border:4px solid #fff;flex:none;box-shadow:2px 3px 0 rgba(92,58,33,.5)}
-.row .nm{flex:1}
+.row .nm{flex:1;white-space:nowrap}
 .row .vl{font-size:34px}
 .row.sel{background:#FFF9E3;border-color:var(--yellow);color:var(--brown);text-shadow:none;
   box-shadow:0 0 0 4px #fff,5px 6px 0 rgba(92,58,33,.45);scale:calc(1.05 + var(--beat)*.03);z-index:2}
@@ -110,6 +110,12 @@ body[data-screen="list"] #list{display:block}
 .keys{position:absolute;right:40px;bottom:26px;font-size:28px;display:flex;gap:26px;z-index:40;text-shadow:3px 3px 0 rgba(0,0,0,.5)}
 .keys b{background:var(--white);color:var(--green);padding:0 12px;border-radius:10px;margin-right:8px;text-shadow:none}
 
+/* Capas del compositor: los cambios de transform/scale (respirar de las letras, latido con la música) se resuelven
+   en la GPU sin volver a pintar el texto ni sus sombras. */
+.item,.item .L{will-change:transform}
+.row{will-change:transform,scale}
+.detail .big{will-change:scale}
+
 /* interruptores de rendimiento (?off=bob,blur,shadow,canvas,eq · teclas 1-5): para medir qué cuesta cada efecto */
 .off-bob .item .L{transform:none!important}
 .off-blur #bg{filter:none!important}
@@ -121,3 +127,11 @@ body[data-screen="list"] #list{display:block}
 
 .still *{transition:none!important}
 body[data-screen="menu"] .keys{display:none}
+
+/* botón de preferencias (solo dentro de la app) */
+#prefsBtn{position:absolute;right:28px;top:22px;width:56px;height:56px;border-radius:50%;border:4px solid #fff;
+  background:rgba(0,0,0,.35);color:#fff;font-size:30px;line-height:1;cursor:pointer;z-index:5;
+  box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .15s,background .15s}
+#prefsBtn:hover{transform:rotate(60deg) scale(1.08);background:var(--pink,#ff3d8b)}
+#prefsBtn[hidden]{display:none}
+body[data-screen="list"] #prefsBtn{display:none}

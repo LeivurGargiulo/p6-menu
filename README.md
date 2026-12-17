@@ -43,6 +43,11 @@ Decisión (dic 2026): **app superpuesta**, no reemplazo del shell. Debe respetar
 (ocupando el área de trabajo, sin taparla) y desinstalarse como cualquier programa. Reemplazar el shell queda como opción futura.
 1. ✅ Prototipo web
 2. ✅ Envoltorio Tauri + comando `launch` (apps, URIs `ms-settings:`, energía) · ✅ formato de presets (preset 1: P6 psicodélico)
-3. Presets nuevos: P3 Reload (azul/diagonal), P4 Revival (amarillo/texto gigante), Aperture (HUD ámbar)
-4. Ventana por monitor y área de trabajo · ecualizador · widgets (música, clima, fecha, notas) · modo noche · español
-5. GUI de preferencias con vista previa en vivo · instalador + desinstalador
+3. ✅ Fondo persistente en capa inferior · pausa inteligente · datos en vivo (CPU/RAM/disco/red, audio, canción, clima)
+4. ✅ Ventana de preferencias (configuración en `%APPDATA%`, fondo imagen/GIF/vídeo, favoritos, inicio con Windows) · español · panel de desarrollo (solo desde Preferencias → Avanzado)
+5. Modo claro/oscuro por tema (se hará junto con los temas nuevos)
+6. Presets nuevos (hacen falta más de tres): P3 Reload (azul/diagonal), P4 Revival (amarillo/texto gigante), Aperture (HUD ámbar) + motor de diseño por capas
+7. **Al terminar el desarrollo — instalador/desinstalador** (ya configurado en `tauri.conf.json` + `src-tauri/installer/hooks.nsh`:
+   NSIS por usuario, en español, quita el inicio con Windows al desinstalar). Solo falta `sudo apt install nsis` y
+   `npx tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis`; probar instalar/desinstalar en la VM.
+   Antes: ocultar/quitar cualquier resto de pruebas, revisar icono y nombre, y firmar el `.exe` si se puede (SmartScreen).

@@ -33,9 +33,19 @@ function fit() {
 }
 addEventListener("resize", fit); fit();
 
-if (C.background) { const b = $("#bg"); b.style.backgroundImage = `url("${C.background}")`; b.classList.add("custom"); }
+let bgVideo = null;
+if (C.background) {
+  const b = $("#bg"); b.classList.add("custom");
+  if (/\.(mp4|webm)(\?|$)/i.test(C.background)) {            // vídeo: en bucle, sin sonido
+    bgVideo = document.createElement("video");
+    Object.assign(bgVideo, { src: C.background, muted: true, loop: true, autoplay: true, playsInline: true });
+    bgVideo.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
+    b.appendChild(bgVideo);
+  } else b.style.backgroundImage = `url("${C.background}")`;   // imagen o GIF
+}
 
 // ------------------------------------------------------------ estado
+const es = String(C.locale || "en").toLowerCase().startsWith("es");
 let screen = "hud", sel = 0, tab = 0, lsel = 0, busy = false, paused = false;
 const entries = C.entries;
 const setScreen = s => { screen = s; document.body.dataset.screen = s; updateKeys(); };
@@ -100,15 +110,18 @@ function tickClock() {
   const dow = d.toLocaleDateString(loc, { weekday: "short" }).replace(".", "").toUpperCase();
   const hh = d.getHours();
   $("#hudDate").textContent = `${dd}/${mm}`; $("#hudDow").textContent = dow;
-  $("#hudTime").textContent = hh >= 6 && hh < 18 ? "Daytime" : hh >= 18 && hh < 22 ? "Evening" : "Night";
+  $("#hudTime").textContent = (hh >= 6 && hh < 18 ? ["Daytime", "De día"] : hh >= 18 && hh < 22 ? ["Evening", "Tarde"] : ["Night", "Noche"])[es ? 1 : 0];
   $("#clkTime").textContent = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   $("#clkDate").textContent = `${dow} ${dd}/${mm}`;
 }
 setInterval(tickClock, 1000); tickClock();
 
+
 // ------------------------------------------------------------ menú principal
 // Slots (coordenadas 1920x1080): centro x, y, rotación, ancho objetivo
-const SLOTS = C.slots;   // posiciones/inclinación: vienen del preset (preset.json → slots)
+const SLOTS = C.slots;
+const NSLOT = Math.min(entries.length, SLOTS.length);
+const slotOf = i => NSLOT >= SLOTS.length ? i : Math.round(i * (SLOTS.length - 1) / Math.max(1, NSLOT - 1));   // posiciones/inclinación: vienen del preset (preset.json → slots)
 const itemsEl = $("#items"); const itemEls = [];
 function buildMenu() {
   itemsEl.innerHTML = ""; itemEls.length = 0;
@@ -116,7 +129,7 @@ function buildMenu() {
     const el = document.createElement("div"); el.className = "item";
     [...e.label].forEach((ch, j) => { const s = document.createElement("span"); s.className = "L"; s.style.setProperty("--i", i * 3 + j); s.textContent = ch; el.appendChild(s); });
     const d = document.createElement("span"); d.className = "d"; d.textContent = e.desc || ""; el.appendChild(d);
-    const S = SLOTS[i];
+    const S = SLOTS[slotOf(i)];
     el.style.fontSize = "100px"; el.style.setProperty("--x", S.x + "px"); el.style.setProperty("--y", S.y + "px"); el.style.setProperty("--r", S.r + "deg"); el.style.setProperty("--k", i);
     el.addEventListener("mousemove", () => { if (screen === "menu" && sel !== i) { sel = i; renderMenu(); sMove(); } });
     el.addEventListener("click", () => { if (screen === "menu") { sel = i; openList(); } });
@@ -133,7 +146,9 @@ function fitMenuText() {
   itemEls.forEach((el, i) => {
     el.style.fontSize = "100px";
     const w = [...el.querySelectorAll(".L")].reduce((a, s) => a + s.offsetWidth, 0);
-    el.style.fontSize = Math.max(58, Math.min(175, 100 * SLOTS[i].w / (w || 1))) + "px";
+    // Tope también por la altura libre hasta las vecinas (palabras largas en español, p. ej. «MÚSICA», se pisaban).
+    const yy = j => SLOTS[slotOf(j)].y, gap = Math.min(i > 0 ? yy(i) - yy(i - 1) : 1e9, i < itemEls.length - 1 ? yy(i + 1) - yy(i) : 1e9);
+    el.style.fontSize = Math.max(58, Math.min(175, gap * 1.0, 100 * SLOTS[slotOf(i)].w / (w || 1))) + "px";
     el.style.visibility = "";
   });
   if (wasHidden) $("#menu").style.display = "";
@@ -196,6 +211,10 @@ function activate() {
 // En la app de escritorio el menú es un overlay que vive en la bandeja: aparece/desaparece desde Rust.
 const T = window.__TAURI__;
 const OVERLAY = !!(T && T.core && T.event);
+if (OVERLAY) {                                        // botón ⚙ → ventana de preferencias
+  const pb = $("#prefsBtn"); pb.hidden = false;
+  pb.addEventListener("click", e => { e.stopPropagation(); T.core.invoke("open_prefs").catch(err => console.error(err)); });
+}
 const lowerHost = () => T.core.invoke("lower_menu").catch(() => {});   // menú al fondo (sigue visible)
 
 // ------------------------------------------------------------ transiciones (wipe)
@@ -204,6 +223,12 @@ const BANDS = () => [P.yellow, P.turquoise, P.pink, P.blue, P.yellow];
 function wipe(mid) {
   if (busy) return; busy = true;
   wipeEl.innerHTML = "";
+  // Vigilante: si una animación no llega a terminar (ventana oculta, pausada o minimizada) `busy` quedaría en true
+  // para siempre y el menú ignoraría el teclado. A los 2 s se fuerza el final (y el cambio de pantalla si faltaba).
+  let midDone = false, ended = false, guard = 0;
+  const runMid = () => { if (!midDone) { midDone = true; mid(); } };
+  const end = () => { if (ended) return; ended = true; clearTimeout(guard); runMid(); wipeEl.getAnimations?.({ subtree: true }).forEach(a => a.cancel()); wipeEl.innerHTML = ""; busy = false; };
+  guard = setTimeout(end, 2000);
   const line = document.createElement("div"); line.className = "line"; wipeEl.appendChild(line);
   const cols = BANDS(), bands = cols.map((c, i) => {
     const b = document.createElement("div"); b.className = "band"; b.style.background = c; b.style.top = (i * 20) + "%"; b.style.height = "20.5%";
@@ -217,14 +242,14 @@ function wipe(mid) {
     let done = 0;
     bands.forEach((b, i) => anim(b, "scaleY(0)", "scaleY(1)", { duration: 230, delay: Math.abs(i - 2) * 40 }, () => {
       if (++done < bands.length) return;
-      mid();                                 // cambio de pantalla con todo cubierto
+      runMid();                              // cambio de pantalla con todo cubierto
       line.remove();
       // 3) las bandas se retiran hacia la derecha
       let out = 0;
       bands.forEach((bb, j) => {
         bb.style.transformOrigin = "right";
         anim(bb, "scaleX(1)", "scaleX(0)", { duration: 300, delay: j * 45 }, () => {
-          if (++out === bands.length) { wipeEl.innerHTML = ""; busy = false; }
+          if (++out === bands.length) end();
         });
       });
     }));
@@ -251,8 +276,8 @@ function switchTab(dir) {
 addEventListener("keydown", e => {
   if (e.repeat && (e.key === "Enter" || e.key === " ")) return;
   const k = e.key;
-  if (k === "m" || k === "M") { startCapture(); return; }
-  if (k === "n" || k === "N") { audio.mode = "sim"; toast("Audio simulado"); return; }
+  if (C.dev && (k === "m" || k === "M")) { startCapture(); return; }
+  if (C.dev && (k === "n" || k === "N")) { audio.mode = "sim"; toast("Audio simulado"); return; }
   if (busy) return;
   if (screen === "hud") { if (k === " " || k === "Enter" || k === "Meta" || k === "Tab") { e.preventDefault(); openMenu(); } return; }
   if (k === "ArrowDown" || k === "s" || k === "S") { e.preventDefault(); move(1); }
@@ -268,14 +293,13 @@ $("#hud").addEventListener("click", () => { if (!busy) openMenu(); });
 function updateKeys() {
   const k = $("#keys");
   k.innerHTML = screen === "hud" ? "" :
-    screen === "menu" ? "<span><b>↑↓</b>Select</span><span><b>Enter</b>Open</span><span><b>Esc</b>Close</span>" :
-    "<span><b>↑↓</b>Select</span><span><b>Q/E</b>Tab</span><span><b>Enter</b>Use</span><span><b>Esc</b>Back</span>";
+    screen === "menu" ? (es ? "<span><b>↑↓</b>Elegir</span><span><b>Intro</b>Abrir</span><span><b>Esc</b>Cerrar</span>" : "<span><b>↑↓</b>Select</span><span><b>Enter</b>Open</span><span><b>Esc</b>Close</span>") :
+    (es ? "<span><b>↑↓</b>Elegir</span><span><b>Q/E</b>Pestaña</span><span><b>Intro</b>Usar</span><span><b>Esc</b>Atrás</span>" : "<span><b>↑↓</b>Select</span><span><b>Q/E</b>Tab</span><span><b>Enter</b>Use</span><span><b>Esc</b>Back</span>");
 }
 
 let toastT; function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
 
 // ------------------------------------------------------------ datos en vivo (sistema, canción, clima, diagnóstico)
-const es = String(C.locale || "en").toLowerCase().startsWith("es");
 const W_ = C.widgets || {};
 const EQ = W_.equalizer !== false;
 
@@ -285,11 +309,24 @@ function diagSet(k, v) { diag[k] = v; if (diagEl) diagEl.textContent = Object.va
 let drawn = 0, fpsMark = 0, fpsDrawn = 0, rafId = 0;
 window.__p6frames = () => drawn;   // gancho de solo lectura para pruebas (mide fps reales)
 
+// ¿Dibuja la GPU o el procesador? Se lee el renderizador de WebGL (p. ej. "ANGLE (NVIDIA ... Direct3D11)").
+function gpuInfo() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    if (!gl) return { name: "sin WebGL", soft: true };
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    const lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+    return { name, soft: /swiftshader|llvmpipe|software|basic render|microsoft basic|warp/i.test(name) };
+  } catch (e) { return { name: "desconocido", soft: false }; }
+}
+
 // Pausa inteligente: Rust avisa ("pause-changed"); aquí se detiene el bucle de dibujo por completo.
 let pauseAt = 0, drawnAtPause = 0;
 function setPaused(p, reason) {
   if (p === paused) return;
   paused = p; document.body.classList.toggle("paused", p);
+  if (bgVideo) { if (p) bgVideo.pause(); else bgVideo.play().catch(() => {}); }   // la pausa inteligente también detiene el vídeo
   if (p) { pauseAt = performance.now(); drawnAtPause = drawn; diagSet("pause", "pausa: SÍ — " + reason); }
   else {
     diagSet("pause", `pausa: no (última ${Math.round((performance.now() - pauseAt) / 1000)} s; frames dibujados durante ella: ${drawn - drawnAtPause})`);
@@ -448,6 +485,7 @@ syncOff();
 if (OVERLAY) {
   // El overlay siempre se muestra en el menú principal (no hay pantalla de "reposo").
   const reset = () => { busy = false; wipeEl.innerHTML = ""; setScreen("menu"); renderMenu(true); };
+  T.event.listen("config-changed", () => location.reload());   // preferencias guardadas
   T.event.listen("overlay-shown", reset);
   T.event.listen("overlay-hidden", () => { busy = false; wipeEl.innerHTML = ""; setScreen("menu"); });
   addEventListener("contextmenu", e => { e.preventDefault(); if (!busy) back(); });   // clic derecho = volver
@@ -458,17 +496,20 @@ if (OVERLAY) {
   T.event.listen("nowplaying", e => setNowPlaying(e.payload));
   const logs = [];
   T.event.listen("native-log", e => { logs.push(e.payload); if (logs.length > 3) logs.shift(); diagSet("log", logs.join("\n")); });
-  // Panel de diagnóstico (tecla D para ocultar/mostrar)
-  diagEl = document.createElement("pre");
-  diagEl.style.cssText = "position:fixed;left:8px;top:8px;z-index:999;margin:0;padding:8px 12px;background:rgba(0,0,0,.78);color:#8f8;font:13px/1.4 monospace;white-space:pre-wrap;max-width:55vw;pointer-events:none";
-  document.body.appendChild(diagEl); diagSet("fps", "fps: …");
+  // Panel de desarrollo: solo existe si se activa en Preferencias → Avanzado (C.dev).
+  if (C.dev) diagEl = document.createElement("pre");
+  if (diagEl) diagEl.style.cssText = "position:fixed;left:8px;top:8px;z-index:999;margin:0;padding:8px 12px;background:rgba(0,0,0,.78);color:#8f8;font:13px/1.4 monospace;white-space:pre-wrap;max-width:55vw;pointer-events:none";
+  if (diagEl) document.body.appendChild(diagEl);
+  diagSet("fps", "fps: …");
+  const gpu = gpuInfo();
+  diagSet("gpu", "gpu: " + gpu.name + (gpu.soft ? "   ⚠ POR SOFTWARE (sin aceleración de GPU)" : "   ✓ aceleración por hardware"));
   diagSet("off", "efectos apagados: ninguno (teclas 1 lienzo · 2 letras · 3 desenfoque · 4 sombras · 5 ecualizador)");
   addEventListener("keydown", e => {
+    if (!C.dev) return;
     const k = OFF_KEYS[e.key]; if (!k) return;
     OFF.has(k) ? OFF.delete(k) : OFF.add(k); syncOff();
     diagSet("off", "efectos apagados: " + ([...OFF].join(", ") || "ninguno") + " (teclas 1-5)");
   });
-  addEventListener("keydown", e => { if (e.key === "d" || e.key === "D") diagEl.style.display = diagEl.style.display === "none" ? "block" : "none"; });
   setScreen("menu"); renderMenu(true);
 } else setScreen("hud");
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { fitMenuText(); });

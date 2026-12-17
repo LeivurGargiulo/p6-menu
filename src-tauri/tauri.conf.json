@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "p6-menu",
+  "productName": "P6 Menu",
   "version": "0.1.0",
   "identifier": "com.p6menu.app",
   "build": {
@@ -23,17 +23,26 @@
         "shadow": false,
         "fullscreen": false,
         "backgroundColor": "#000000",
-        "alwaysOnBottom": true
+        "alwaysOnBottom": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --force_high_performance_gpu"
       }
     ],
     "security": {
-      "csp": null
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPCONFIG/backgrounds/**"
+        ]
+      }
     },
     "withGlobalTauri": true
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": [
+      "nsis"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -43,6 +52,21 @@
     ],
     "android": {
       "debugApplicationIdSuffix": ".debug"
+    },
+    "publisher": "P6 Menu",
+    "shortDescription": "Menú estilo Persona 6 como fondo del escritorio",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Spanish"
+        ],
+        "displayLanguageSelector": false,
+        "installerHooks": "installer/hooks.nsh"
+      },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
     }
   }
 }

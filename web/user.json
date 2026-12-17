@@ -1,52 +1,60 @@
 {
   "preset": "p6-psychedelic",
-  "locale": "en-US",
+  "locale": "es-ES",
   "sfx": true,
   "entries": [
     {
-      "label": "SKILL",
-      "desc": "SHORTCUTS",
-      "title": "WHICH SHORTCUT?",
+      "id": "games",
+      "label": "JUEGOS",
+      "desc": "BIBLIOTECA",
+      "title": "¿QUÉ JUEGO?",
       "tabs": [
         {
-          "name": "SYSTEM",
+          "name": "BIBLIOTECA",
           "items": [
             {
-              "name": "Task Manager",
-              "value": "Ctrl+Shift+Esc",
-              "icon": "#35BCCC",
-              "cmd": "taskmgr"
+              "name": "Steam",
+              "value": "",
+              "icon": "#1B2838",
+              "cmd": "steam://open/games"
             },
             {
-              "name": "Screenshot",
-              "value": "Win+Shift+S",
-              "icon": "#FF3D8B",
-              "cmd": "snip"
+              "name": "Xbox",
+              "value": "",
+              "icon": "#107C10",
+              "cmd": "xbox:"
             },
             {
-              "name": "Calculator",
-              "value": "calc",
-              "icon": "#FCB515",
-              "cmd": "calc"
-            },
-            {
-              "name": "Notepad",
-              "value": "notepad",
-              "icon": "#5784B5",
-              "cmd": "notepad"
+              "name": "Discord",
+              "value": "",
+              "icon": "#5865F2",
+              "cmd": "discord://"
             }
           ]
         }
       ]
     },
     {
-      "label": "ITEM",
-      "desc": "APPS",
-      "title": "WHICH APP?",
+      "id": "apps",
+      "label": "PROGRAMAS",
+      "desc": "APLICACIONES",
+      "title": "¿QUÉ ABRIR?",
       "tabs": [
         {
-          "name": "FAVORITES",
+          "name": "FAVORITOS",
           "items": [
+            {
+              "name": "Steam",
+              "value": "",
+              "icon": "#1B2838",
+              "cmd": "steam://open/main"
+            },
+            {
+              "name": "Discord",
+              "value": "",
+              "icon": "#5865F2",
+              "cmd": "discord://"
+            },
             {
               "name": "Firefox",
               "value": "",
@@ -54,60 +62,24 @@
               "cmd": "firefox"
             },
             {
-              "name": "Brave",
+              "name": "Xbox",
               "value": "",
-              "icon": "#FB542B",
-              "cmd": "brave"
-            },
-            {
-              "name": "Spotify",
-              "value": "",
-              "icon": "#1DB954",
-              "cmd": "spotify"
-            },
-            {
-              "name": "Discord",
-              "value": "",
-              "icon": "#5865F2",
-              "cmd": "discord"
-            },
-            {
-              "name": "Steam",
-              "value": "",
-              "icon": "#1B2838",
-              "cmd": "steam"
-            },
-            {
-              "name": "VS Code",
-              "value": "",
-              "icon": "#007ACC",
-              "cmd": "code"
-            },
-            {
-              "name": "Explorer",
-              "value": "",
-              "icon": "#FCB515",
-              "cmd": "explorer"
-            },
-            {
-              "name": "Terminal",
-              "value": "",
-              "icon": "#343C32",
-              "cmd": "wt"
+              "icon": "#107C10",
+              "cmd": "xbox:"
             }
           ]
         },
         {
-          "name": "ALL APPS",
+          "name": "UTILIDADES",
           "items": [
             {
-              "name": "Calculator",
+              "name": "Calculadora",
               "value": "",
               "icon": "#FCB515",
               "cmd": "calc"
             },
             {
-              "name": "Notepad",
+              "name": "Bloc de notas",
               "value": "",
               "icon": "#5784B5",
               "cmd": "notepad"
@@ -119,103 +91,56 @@
               "cmd": "mspaint"
             },
             {
-              "name": "Settings",
-              "value": "",
+              "name": "Captura",
+              "value": "Win+Mayús+S",
               "icon": "#35BCCC",
-              "cmd": "ms-settings:"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "STATUS",
-      "desc": "SYSTEM INFO",
-      "title": "HOW'S THE PC?",
-      "tabs": [
-        {
-          "name": "LIVE",
-          "items": [
-            {
-              "name": "CPU",
-              "value": "",
-              "icon": "#FF3D8B",
-              "live": "cpu"
+              "cmd": "snip"
             },
             {
-              "name": "RAM",
-              "value": "",
-              "icon": "#35BCCC",
-              "live": "ram"
-            },
-            {
-              "name": "Disk",
-              "value": "",
-              "icon": "#5784B5",
-              "live": "disk"
-            },
-            {
-              "name": "Network",
-              "value": "",
+              "name": "Tareas",
+              "value": "Ctrl+Mayús+Esc",
               "icon": "#1DB954",
-              "live": "net"
+              "cmd": "taskmgr"
             }
           ]
         }
       ]
     },
     {
-      "label": "EQUIP",
-      "desc": "SETTINGS",
-      "title": "WHICH SETTING?",
+      "id": "amigos",
+      "label": "AMIGOS",
+      "desc": "CHATS",
+      "title": "¿A QUIÉN?",
       "tabs": [
         {
-          "name": "WINDOWS",
+          "name": "PRONTO",
           "items": [
             {
-              "name": "Display",
+              "name": "Próximamente",
               "value": "",
-              "icon": "#35BCCC",
-              "cmd": "ms-settings:display"
-            },
-            {
-              "name": "Sound",
-              "value": "",
-              "icon": "#FF3D8B",
-              "cmd": "ms-settings:sound"
-            },
-            {
-              "name": "Network",
-              "value": "",
-              "icon": "#5784B5",
-              "cmd": "ms-settings:network"
-            },
-            {
-              "name": "Wallpaper",
-              "value": "",
-              "icon": "#FCB515",
-              "cmd": "ms-settings:personalization"
+              "icon": "#8a7aa8"
             }
           ]
         }
       ]
     },
     {
-      "label": "CALENDAR",
-      "desc": "SCHEDULE",
-      "title": "WHAT'S TODAY?",
+      "id": "calendar",
+      "label": "CALENDARIO",
+      "desc": "AGENDA",
+      "title": "¿QUÉ HAY HOY?",
       "tabs": [
         {
-          "name": "TODAY",
+          "name": "HOY",
           "items": [
             {
-              "name": "Open Calendar",
+              "name": "Abrir calendario",
               "value": "",
               "icon": "#FCB515",
               "cmd": "outlookcal:"
             },
             {
-              "name": "Alarms & Clock",
+              "name": "Alarmas y reloj",
               "value": "",
               "icon": "#FF3D8B",
               "cmd": "ms-clock:"
@@ -225,93 +150,146 @@
       ]
     },
     {
-      "label": "CONFIDANT",
-      "desc": "FRIENDS",
-      "title": "WHO TO CALL?",
+      "id": "musica",
+      "label": "MÚSICA",
+      "desc": "REPRODUCTOR",
+      "title": "¿QUÉ SUENA?",
       "tabs": [
         {
-          "name": "CHATS",
+          "name": "PRONTO",
           "items": [
             {
-              "name": "Discord",
+              "name": "Próximamente",
               "value": "",
-              "icon": "#5865F2",
-              "cmd": "discord"
+              "icon": "#8a7aa8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notas",
+      "label": "NOTAS",
+      "desc": "APUNTES",
+      "title": "¿QUÉ ANOTAR?",
+      "tabs": [
+        {
+          "name": "PRONTO",
+          "items": [
+            {
+              "name": "Próximamente",
+              "value": "",
+              "icon": "#8a7aa8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "label": "EXTRAS",
+      "desc": "PRONTO",
+      "title": "¿QUÉ MÁS?",
+      "tabs": [
+        {
+          "name": "PRONTO",
+          "items": [
+            {
+              "name": "Próximamente",
+              "value": "",
+              "icon": "#8a7aa8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "label": "SISTEMA",
+      "desc": "TU PC",
+      "title": "TU PC",
+      "tabs": [
+        {
+          "name": "ESTADO",
+          "items": [
+            {
+              "name": "Procesador",
+              "value": "",
+              "icon": "#FF3D8B",
+              "live": "cpu"
             },
             {
-              "name": "WhatsApp",
-              "value": "",
-              "icon": "#25D366",
-              "cmd": "whatsapp:"
-            },
-            {
-              "name": "Mail",
+              "name": "Memoria",
               "value": "",
               "icon": "#35BCCC",
-              "cmd": "mailto:"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "PERSONA",
-      "desc": "GAMES",
-      "title": "WHICH GAME?",
-      "tabs": [
-        {
-          "name": "LIBRARY",
-          "items": [
-            {
-              "name": "Steam Library",
-              "value": "",
-              "icon": "#1B2838",
-              "cmd": "steam://open/games"
+              "live": "ram"
             },
             {
-              "name": "Epic Games",
+              "name": "Disco",
               "value": "",
-              "icon": "#2A2A2A",
-              "cmd": "epic"
+              "icon": "#5784B5",
+              "live": "disk"
             },
             {
-              "name": "Game Pass",
+              "name": "Red",
               "value": "",
-              "icon": "#107C10",
-              "cmd": "xbox:"
+              "icon": "#1DB954",
+              "live": "net"
             }
           ]
-        }
-      ]
-    },
-    {
-      "label": "SYSTEM",
-      "desc": "POWER",
-      "title": "REALLY?",
-      "tabs": [
+        },
         {
-          "name": "POWER",
+          "name": "AJUSTES",
           "items": [
             {
-              "name": "Sleep",
+              "name": "Pantalla",
+              "value": "",
+              "icon": "#35BCCC",
+              "cmd": "ms-settings:display"
+            },
+            {
+              "name": "Sonido",
+              "value": "",
+              "icon": "#FF3D8B",
+              "cmd": "ms-settings:sound"
+            },
+            {
+              "name": "Red e Internet",
+              "value": "",
+              "icon": "#5784B5",
+              "cmd": "ms-settings:network"
+            },
+            {
+              "name": "Fondo de pantalla",
+              "value": "",
+              "icon": "#FCB515",
+              "cmd": "ms-settings:personalization"
+            }
+          ]
+        },
+        {
+          "name": "ENERGÍA",
+          "items": [
+            {
+              "name": "Suspender",
               "value": "",
               "icon": "#5784B5",
               "cmd": "sleep"
             },
             {
-              "name": "Sign out",
+              "name": "Cerrar sesión",
               "value": "",
               "icon": "#FCB515",
               "cmd": "logoff"
             },
             {
-              "name": "Restart",
+              "name": "Reiniciar",
               "value": "",
               "icon": "#35BCCC",
               "cmd": "restart"
             },
             {
-              "name": "Shut down",
+              "name": "Apagar",
               "value": "",
               "icon": "#FF3D8B",
               "cmd": "shutdown"
@@ -325,11 +303,14 @@
     "equalizer": true,
     "nowplaying": true,
     "weather": {
-      "city": "Buenos Aires"
+      "city": "Boulogne",
+      "lat": -34.4956,
+      "lon": -58.55
     }
   },
   "performance": {
     "fps": 30,
     "renderScale": 1
-  }
+  },
+  "dev": false
 }

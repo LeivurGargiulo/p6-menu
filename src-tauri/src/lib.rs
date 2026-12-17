@@ -1,4 +1,8 @@
+mod config;
 mod live;
+
+/// Argumentos de WebView2 (iguales en todas las ventanas). Se repiten los de wry, que este valor reemplaza.
+pub const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --force_high_performance_gpu";
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::menu::{Menu, MenuItem};
@@ -6,7 +10,6 @@ use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent}
 use tauri::{
     AppHandle, Emitter, Manager, Monitor, PhysicalPosition, PhysicalSize, WebviewWindow, WindowEvent,
 };
-use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 /// Acciones de energía/sistema. Solo existen en Windows: en otros sistemas
 /// (p. ej. mientras desarrollas en Linux) se rechazan para no apagar tu PC por error.
@@ -86,10 +89,27 @@ fn place_overlay(win: &WebviewWindow) {
     }
 }
 
+/// En la capa de fondo la ventana acepta clics pero NO se activa: así un clic en el menú no la sube
+/// por encima de las demás ventanas (WS_EX_NOACTIVATE). Al subirla al frente se quita, para usar el teclado.
+#[cfg(windows)]
+fn set_no_activate(w: &WebviewWindow, on: bool) {
+    use windows::Win32::UI::WindowsAndMessaging::{GetWindowLongPtrW, SetWindowLongPtrW, GWL_EXSTYLE, WS_EX_NOACTIVATE};
+    if let Ok(hwnd) = w.hwnd() {
+        unsafe {
+            let ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
+            let flag = WS_EX_NOACTIVATE.0 as isize;
+            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, if on { ex | flag } else { ex & !flag });
+        }
+    }
+}
+#[cfg(not(windows))]
+fn set_no_activate(_w: &WebviewWindow, _on: bool) {}
+
 /// Sube el menú al frente y le da el foco (para alcanzarlo cuando hay ventanas encima).
 fn raise_overlay(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
         place_overlay(&w);
+        set_no_activate(&w, false);
         let _ = w.show();
         let _ = w.set_always_on_bottom(false);
         let _ = w.set_always_on_top(true);
@@ -102,6 +122,7 @@ fn raise_overlay(app: &AppHandle) {
 /// Devuelve el menú a la capa inferior: sigue visible, como un fondo, y las ventanas quedan encima.
 fn lower_overlay(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
+        set_no_activate(&w, true);
         let _ = w.set_always_on_top(false);
         let _ = w.set_always_on_bottom(true);
         app.state::<Raised>().0.store(false, Ordering::SeqCst);
@@ -119,25 +140,43 @@ fn toggle_overlay(app: &AppHandle) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Sin consola en la versión final: los fallos graves quedan escritos en %APPDATA%\com.p6menu.app\p6-menu.log
+    std::panic::set_hook(Box::new(|info| {
+        if let Some(dir) = std::env::var_os("APPDATA").map(|d| std::path::PathBuf::from(d).join("com.p6menu.app")) {
+            let _ = std::fs::create_dir_all(&dir);
+            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("p6-menu.log")) {
+                use std::io::Write;
+                let _ = writeln!(f, "[panic] {info}");
+            }
+        }
+    }));
     tauri::Builder::default()
         // Segunda instancia: no abre otra, solo sube la que ya corre.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| raise_overlay(app)))
-        .plugin(
-            tauri_plugin_global_shortcut::Builder::new()
-                .with_handler(|app, _shortcut, ev| {
-                    if ev.state() == ShortcutState::Pressed {
-                        toggle_overlay(app);
-                    }
-                })
-                .build(),
-        )
         .manage(Raised(AtomicBool::new(false)))
-        .invoke_handler(tauri::generate_handler![launch, lower_menu])
+        .plugin(tauri_plugin_dialog::init())
+        // Inicio con Windows: arranca en segundo plano (el menú queda como fondo, sin robar el foco).
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            Some(vec!["--background"]),
+        ))
+        .invoke_handler(tauri::generate_handler![
+            launch,
+            lower_menu,
+            config::get_user_config,
+            config::save_user_config,
+            config::reset_user_config,
+            config::set_background,
+            config::open_prefs
+        ])
         .on_window_event(|win, ev| {
             // Cerrar la ventana (Alt+F4) no cierra la app: solo la manda al fondo. Se sale desde la bandeja.
+            // La ventana de preferencias, en cambio, se cierra normalmente.
             if let WindowEvent::CloseRequested { api, .. } = ev {
-                api.prevent_close();
-                lower_overlay(win.app_handle());
+                if win.label() == "main" {
+                    api.prevent_close();
+                    lower_overlay(win.app_handle());
+                }
             }
         })
         .setup(|app| {
@@ -150,14 +189,23 @@ pub fn run() {
             }
 
             let show_i = MenuItem::with_id(app, "show", "Mostrar menú", true, None::<&str>)?;
+            let prefs_i = MenuItem::with_id(app, "prefs", "Preferencias…", true, None::<&str>)?;
             let quit_i = MenuItem::with_id(app, "quit", "Salir", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&show_i, &quit_i])?;
+            let menu = Menu::with_items(app, &[&show_i, &prefs_i, &quit_i])?;
             let mut tray = TrayIconBuilder::new()
                 .tooltip("P6 Menu")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, ev| match ev.id.as_ref() {
                     "show" => raise_overlay(app),
+                    "prefs" => {
+                        let app = app.clone();
+                        std::thread::spawn(move || {
+                            if let Err(e) = config::open_prefs_now(&app) {
+                                log::error!("preferencias: {e}");
+                            }
+                        });
+                    }
                     "quit" => app.exit(0),
                     _ => {}
                 })
@@ -176,21 +224,13 @@ pub fn run() {
             }
             tray.build(app)?;
 
-            // Si el atajo ya lo usa otro programa, seguimos sin él (queda la bandeja).
-            if let Err(e) = app.global_shortcut().register("Ctrl+Shift+Space") {
-                log::warn!("no se pudo registrar Ctrl+Shift+Space: {e}");
-            }
-
-            // Siempre arranca visible en el fondo. Sin `--background` (arranque manual) además se sube
-            // al frente para que se vea; con `--background` (inicio con Windows) se queda abajo.
+            // Siempre arranca visible en la capa de fondo (como un fondo de pantalla): los programas se abren
+            // por encima. Para traerlo al frente: solo desde el icono de la bandeja (no hay atajo de teclado).
             if let Some(w) = app.get_webview_window("main") {
                 place_overlay(&w);
-                let _ = w.set_always_on_bottom(true);
                 let _ = w.show();
             }
-            if !std::env::args().any(|a| a == "--background") {
-                raise_overlay(app.handle());
-            }
+            lower_overlay(app.handle());
 
             // Datos en vivo + pausa inteligente (se calcula contra el área de trabajo del monitor elegido).
             let area = app.get_webview_window("main").and_then(|w| target_monitor(&w)).map(|m| {

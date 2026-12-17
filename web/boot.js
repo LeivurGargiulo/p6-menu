@@ -9,13 +9,23 @@
   };
   const isAbs = u => /^(https?:|data:|blob:|\/)/.test(u);
   try {
-    const user = await getJSON("user.json");
+    // En la app, la configuración del usuario vive en %APPDATA% (la edita la ventana de preferencias);
+    // si aún no existe, o está dañada, se usa la de fábrica incluida en la app.
+    const T = window.__TAURI__;
+    let user = null;
+    if (T && T.core && !new URLSearchParams(location.search).has("factory")) {
+      try { const txt = await T.core.invoke("get_user_config"); if (txt) user = JSON.parse(txt); }
+      catch (e) { console.warn("configuración del usuario ilegible, se usa la de fábrica:", e); }
+    }
+    if (!user) user = await getJSON("user.json");
     const id = new URLSearchParams(location.search).get("preset") || user.preset;
     if (!SAFE.test(id || "")) throw new Error(`id de preset no válido: «${id}»`);
     const base = `presets/${id}/`;
     const preset = await getJSON(base + "preset.json");
     if (!SAFE.test(preset.renderer || "")) throw new Error(`renderer no válido: «${preset.renderer}»`);
 
+    // Un fondo elegido por el usuario es una ruta de disco (C:\...): se sirve con el protocolo de assets.
+    if (T && T.core && /^[a-zA-Z]:[\\/]/.test(user.background || "")) user.background = T.core.convertFileSrc(user.background);
     const bg = user.background || (preset.background && (isAbs(preset.background) ? preset.background : base + preset.background)) || "";
     // El usuario manda sobre el preset (p. ej. su propia paleta o fondo); las entradas son siempre del usuario.
     window.P6_CONFIG = { ...user, background: bg, palette: { ...preset.palette, ...user.palette }, slots: preset.slots, preset };

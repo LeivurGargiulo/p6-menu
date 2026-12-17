@@ -1,0 +1,29 @@
+:root{color-scheme:dark;--bg:#17121f;--card:#241c33;--line:#3a2f52;--txt:#f4eefc;--mut:#b4a8cc;--pink:#ff3d8b;--teal:#35bccc;--gold:#fcb515}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--txt);font:16px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:18px 28px 8px}
+h1{margin:0;font-size:28px;letter-spacing:.5px}
+.sub{margin:4px 0 0;color:var(--mut)}
+main{flex:1;overflow:auto;padding:8px 28px 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+section h2{margin:0 0 10px;font-size:18px;color:var(--gold)}
+.row{display:flex;align-items:center;gap:14px;margin:10px 0;flex-wrap:wrap}
+.row>label:first-child,.row>.lbl{min-width:190px}
+.hint{color:var(--mut);font-size:14px;margin:2px 0 0}
+select,input[type=text],input[type=time]{background:#120e1a;color:var(--txt);border:2px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;min-width:220px}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink)}
+button{font:inherit;border-radius:10px;border:2px solid var(--line);background:#2e2442;color:var(--txt);padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button.primary{background:var(--pink);border-color:var(--pink);font-weight:700;padding:11px 30px}
+button.ghost{background:transparent}
+button.danger{border-color:#8a3a4a}
+footer{display:flex;align-items:center;gap:12px;padding:12px 28px;border-top:1px solid var(--line);background:#120e1a}
+#status{flex:1;color:var(--mut)}
+#status.ok{color:#7be28f}#status.err{color:#ff8a8a}
+.fav{display:grid;grid-template-columns:34px 1fr 1.4fr auto auto;gap:8px;align-items:center;margin:8px 0}
+.fav input[type=text]{min-width:0;width:100%}
+.fav input[type=color]{width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer}
+.bgprev{width:160px;height:90px;border-radius:10px;border:2px solid var(--line);background:#120e1a center/cover;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;overflow:hidden}
+.bgprev video{width:100%;height:100%;object-fit:cover}
