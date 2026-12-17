@@ -1,0 +1,389 @@
+{
+  "id": "p3-falling-down",
+  "name": "P3 Falling Down",
+  "description": "Azul noche, anillos en el agua y luz verde",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "100 900",
+    "style": "normal"
+  },
+  "palette": {
+    "void": "#04080c",
+    "deep": "#07203a",
+    "teal": "#0f5a66",
+    "moon": "#9fd2ff",
+    "green": "#5dff9a",
+    "ink": "#d8ecff"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#d8ecff",
+    "ink-sel": "#5dff9a",
+    "dark": "#04080c",
+    "bg-base": "#04080c",
+    "item-case": "uppercase",
+    "item-spacing": ".14em",
+    "item-weight": "600",
+    "item-shadow": "0 0 9px rgba(93,255,154,.25)",
+    "item-sel-shadow": "0 0 11px rgba(93,255,154,.6)",
+    "desc-c": "#9fd2ff",
+    "clock-c": "#d8ecff",
+    "clock-shadow": "0 0 13px rgba(159,210,255,.45)",
+    "date-c": "#9fd2ff",
+    "date-shadow": "none",
+    "wx-c": "#9fd2ff",
+    "wx-shadow": "none",
+    "clock-rot": "0deg",
+    "clock-size": "220px",
+    "title-c": "#d8ecff",
+    "title-shadow": "0 0 13px rgba(93,255,154,.45)",
+    "title-rot": "0deg",
+    "title-size": "96px",
+    "tab-bg": "rgba(4,8,12,.7)",
+    "tab-bd": "#0f5a66",
+    "tab-c": "#d8ecff",
+    "tab-radius": "4px",
+    "tab-rot": "0deg",
+    "row-c": "#d8ecff",
+    "row-shadow": "none",
+    "row-radius": "6px",
+    "row-sel-bg": "rgba(15,90,102,.65)",
+    "row-sel-bd": "#5dff9a",
+    "row-sel-c": "#ffffff",
+    "row-sel-shadow": "0 0 14px rgba(93,255,154,.35)",
+    "ic-bd": "#d8ecff",
+    "detail-shadow": "0 0 12px rgba(93,255,154,.45)",
+    "detail-sub-c": "#9fd2ff",
+    "detail-rot": "0deg",
+    "key-bg": "rgba(216,236,255,.9)",
+    "key-c": "#04080c",
+    "toast-bg": "#04080c",
+    "toast-c": "#d8ecff",
+    "toast-bd": "#5dff9a",
+    "wipe-line": "#5dff9a",
+    "bob-rot": "0deg"
+  },
+  "background": "",
+  "wipe": {
+    "type": "fade",
+    "color": "void"
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1480,
+        "y": 190,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 330,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 470,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 610,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 750,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1480,
+        "y": 890,
+        "r": 0,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 96,
+  "sceneFps": 15,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "void"
+          ],
+          [
+            0.55,
+            "deep"
+          ],
+          [
+            1,
+            "#0a2c34"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          1300,
+          -120
+        ],
+        "angle": 100,
+        "spread": 40,
+        "count": 7,
+        "color": "moon",
+        "alpha": 0.12,
+        "sway": 2.5,
+        "width": 3
+      },
+      {
+        "type": "circles",
+        "pulse": 0.08,
+        "items": [
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 160,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.24
+          },
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 270,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.18
+          },
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 400,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.12
+          },
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 560,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.08
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 28,
+        "colors": [
+          "green"
+        ],
+        "size": [
+          2,
+          5
+        ],
+        "shape": "glow",
+        "vy": -6,
+        "sway": 14,
+        "twinkle": 1.2,
+        "alpha": 0.7
+      },
+      {
+        "type": "vignette",
+        "strength": 0.7
+      },
+      {
+        "type": "eq",
+        "color": "rgba(159,210,255,.25)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "void"
+          ],
+          [
+            0.55,
+            "deep"
+          ],
+          [
+            1,
+            "#0a2c34"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          1300,
+          -120
+        ],
+        "angle": 100,
+        "spread": 40,
+        "count": 7,
+        "color": "moon",
+        "alpha": 0.12,
+        "sway": 2.5,
+        "width": 3
+      },
+      {
+        "type": "circles",
+        "pulse": 0.08,
+        "items": [
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 160,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.24
+          },
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 270,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.18
+          },
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 400,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.12
+          },
+          {
+            "x": 1250,
+            "y": 620,
+            "r": 560,
+            "color": "moon",
+            "line": 3,
+            "alpha": 0.08
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 28,
+        "colors": [
+          "green"
+        ],
+        "size": [
+          2,
+          5
+        ],
+        "shape": "glow",
+        "vy": -6,
+        "sway": 14,
+        "twinkle": 1.2,
+        "alpha": 0.7
+      },
+      {
+        "type": "vignette",
+        "strength": 0.7
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.4)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 0,
+    "pow": 1,
+    "y0": 300,
+    "dy": 78,
+    "r0": 0,
+    "dr": 0
+  }
+}
