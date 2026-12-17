@@ -9,25 +9,31 @@ for (const [k, v] of Object.entries({yellow:P.yellow,orange:P.orange,amber:P.amb
   root.style.setProperty("--" + k, v);
 
 // ------------------------------------------------------------ escala
-let scale = 1, dpr = 1;
+// El diseño vive en una zona de 1920x1080 que se escala para caber (scale) y se centra (#ui).
+// El escenario (#stage) ocupa TODA la ventana: fondo y ondas llenan el sobrante (ox/oy, en unidades de diseño).
+let scale = 1, dpr = 1, ox = 0, oy = 0;
 function fit() {
   scale = Math.min(innerWidth / 1920, innerHeight / 1080);
   dpr = window.devicePixelRatio || 1;
+  const W = innerWidth / scale, H = innerHeight / scale;
+  ox = (W - 1920) / 2; oy = (H - 1080) / 2;
+  stage.style.width = W + "px"; stage.style.height = H + "px";
+  stage.style.setProperty("--ox", ox + "px"); stage.style.setProperty("--oy", oy + "px");
   stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
-  cv.width = Math.round(1920 * scale * dpr);
-  cv.height = Math.round(1080 * scale * dpr);
+  cv.width = Math.round(innerWidth * dpr);
+  cv.height = Math.round(innerHeight * dpr);
 }
 addEventListener("resize", fit); fit();
 
 if (C.background) { const b = $("#bg"); b.style.backgroundImage = `url("${C.background}")`; b.classList.add("custom"); }
 
 // ------------------------------------------------------------ estado
-let screen = "hud", sel = 0, tab = 0, lsel = 0, busy = false;
+let screen = "hud", sel = 0, tab = 0, lsel = 0, busy = false, paused = false;
 const entries = C.entries;
 const setScreen = s => { screen = s; document.body.dataset.screen = s; updateKeys(); };
 
 // ------------------------------------------------------------ audio
-const audio = { bass: 0, mid: 0, hi: 0, mode: "sim" };
+const audio = { bass: 0, mid: 0, hi: 0, mode: "sim", bands: new Array(32).fill(0), nativeAt: -1e9 };
 let actx = null, an = null, adata = null;
 function ensureCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); return actx; }
 async function startCapture() {
@@ -43,6 +49,7 @@ async function startCapture() {
   } catch (e) { toast("Captura cancelada"); }
 }
 function pollAudio(t) {
+  if (performance.now() - audio.nativeAt < 1500) return;   // llegan datos reales de Windows (evento "audio")
   let b = 0, m = 0, h = 0;
   if (audio.mode === "real" && an) {
     an.getByteFrequencyData(adata);
@@ -56,6 +63,13 @@ function pollAudio(t) {
   }
   const k = .35;
   audio.bass += (b - audio.bass) * k; audio.mid += (m - audio.mid) * k; audio.hi += (h - audio.hi) * k;
+  // espectro simulado (navegador / sin audio nativo)
+  const n = audio.bands.length;
+  for (let i = 0; i < n; i++) {
+    const f = i / (n - 1);
+    const v = (audio.bass * (1 - f) * 1.4 + audio.mid * Math.max(0, 1 - Math.abs(f - .45) * 2.2) + audio.hi * f * 1.2) * (.65 + .35 * Math.sin(t * 3.1 + i * .9));
+    audio.bands[i] += (Math.min(1, Math.max(0, v)) - audio.bands[i]) * .4;
+  }
 }
 
 // sfx sintéticos
@@ -72,6 +86,7 @@ const sMove = () => blip(520, 780, .06), sOk = () => blip(400, 1100, .14, "trian
 
 // ------------------------------------------------------------ HUD / reloj
 function tickClock() {
+  if (typeof paused !== "undefined" && paused) return;
   const d = new Date(), loc = C.locale || "en-US";
   const dd = String(d.getDate()).padStart(2, "0"), mm = String(d.getMonth() + 1).padStart(2, "0");
   const dow = d.toLocaleDateString(loc, { weekday: "short" }).replace(".", "").toUpperCase();
@@ -143,7 +158,7 @@ function buildList(animate) {
     r.style.setProperty("--r", (-2 + f * 3) + "deg");
     r.innerHTML = `<span class="ic"></span><span class="nm"></span><span class="vl"></span>`;
     r.querySelector(".ic").style.background = it.icon || "#fff";
-    r.querySelector(".nm").textContent = it.name; r.querySelector(".vl").textContent = it.value || "";
+    r.querySelector(".nm").textContent = it.name; r.querySelector(".vl").textContent = valueOf(it);
     r.addEventListener("mousemove", () => { if (screen === "list" && lsel !== i) { lsel = i; renderList(); sMove(); } });
     r.addEventListener("click", () => { if (screen === "list") { lsel = i; activate(); } });
     rowsEl.appendChild(r);
@@ -159,27 +174,21 @@ function renderList(animate) {
   const it = t.items[lsel];
   $("#detail").innerHTML = `<div class="big"></div><div class="nm"></div><div class="sub"></div>`;
   $("#detail .big").style.background = it.icon || "#fff";
-  $("#detail .nm").textContent = it.name; $("#detail .sub").textContent = it.value ? it.value : (it.cmd ? "▶ " + it.cmd : "");
+  $("#detail .nm").textContent = it.name; $("#detail .sub").textContent = valueOf(it);
 }
 function activate() {
   const it = entries[sel].tabs[tab].items[lsel];
   sOk();
-  toast(it.cmd ? `▶ ${it.name}  (${it.cmd})` : it.name);
-  // Dentro de Tauri se lanza de verdad; en el navegador solo se muestra el aviso.
-  const tauri = window.__TAURI__;
-  if (it.cmd && tauri && tauri.core) {
-    tauri.core.invoke("launch", { cmd: it.cmd }).catch(err => toast("✖ " + err));
-  }
+  // Sin avisos al lanzar (ni "▶ App (cmd)" ni errores). Los fallos van a la consola. En el navegador no hay nada que lanzar.
+  if (!OVERLAY || !it.cmd) return;
+  T.core.invoke("launch", { cmd: it.cmd }).then(lowerHost).catch(err => console.error("launch:", err));
 }
 
-// F11: pantalla completa (solo en la app Tauri; en el navegador lo hace el propio navegador).
-addEventListener("keydown", async e => {
-  const tauri = window.__TAURI__;
-  if (e.key !== "F11" || !tauri || !tauri.window) return;
-  e.preventDefault();
-  const w = tauri.window.getCurrentWindow();
-  w.setFullscreen(!(await w.isFullscreen()));
-});
+// ------------------------------------------------------------ integración con la app (Tauri)
+// En la app de escritorio el menú es un overlay que vive en la bandeja: aparece/desaparece desde Rust.
+const T = window.__TAURI__;
+const OVERLAY = !!(T && T.core && T.event);
+const lowerHost = () => T.core.invoke("lower_menu").catch(() => {});   // menú al fondo (sigue visible)
 
 // ------------------------------------------------------------ transiciones (wipe)
 const wipeEl = $("#wipe");
@@ -220,7 +229,7 @@ function openList() { sOk(); tab = 0; lsel = 0; wipe(() => { setScreen("list"); 
 function back() {
   sBack();
   if (screen === "list") wipe(() => { setScreen("menu"); renderMenu(true); });
-  else if (screen === "menu") wipe(() => { setScreen("hud"); });
+  else if (screen === "menu") { if (OVERLAY) lowerHost(); else wipe(() => { setScreen("hud"); }); }
 }
 function move(dir) {
   if (busy) return;
@@ -257,6 +266,91 @@ function updateKeys() {
 
 let toastT; function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
 
+// ------------------------------------------------------------ datos en vivo (sistema, canción, clima, diagnóstico)
+const es = String(C.locale || "en").toLowerCase().startsWith("es");
+const W_ = C.widgets || {};
+const EQ = W_.equalizer !== false;
+
+// Panel de diagnóstico (tecla D). Muestra lo que no se puede ver desde fuera: fps, pausa, audio real/simulado, errores nativos.
+const diag = {}; let diagEl = null;
+function diagSet(k, v) { diag[k] = v; if (diagEl) diagEl.textContent = Object.values(diag).join("\n"); }
+let drawn = 0, fpsMark = 0, fpsDrawn = 0, rafId = 0;
+
+// Pausa inteligente: Rust avisa ("pause-changed"); aquí se detiene el bucle de dibujo por completo.
+let pauseAt = 0, drawnAtPause = 0;
+function setPaused(p, reason) {
+  if (p === paused) return;
+  paused = p; document.body.classList.toggle("paused", p);
+  if (p) { pauseAt = performance.now(); drawnAtPause = drawn; diagSet("pause", "pausa: SÍ — " + reason); }
+  else {
+    diagSet("pause", `pausa: no (última ${Math.round((performance.now() - pauseAt) / 1000)} s; frames dibujados durante ella: ${drawn - drawnAtPause})`);
+    cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame);
+  }
+}
+
+// Uso del sistema → filas con `live: "cpu" | "ram" | "disk" | "net"`
+const live = {};
+const gb = b => (b / 2 ** 30).toFixed(1) + " GB", mbs = b => (b / 2 ** 20).toFixed(1) + " MB/s";
+function fmtLive(k) {
+  if (live.cpu === undefined) return "…";
+  if (k === "cpu") return Math.round(live.cpu) + "%";
+  if (k === "ram") return gb(live.ramUsed) + " / " + gb(live.ramTotal);
+  if (k === "disk") return gb(live.diskUsed) + " / " + gb(live.diskTotal);
+  if (k === "net") return "↓ " + mbs(live.netDown) + "  ↑ " + mbs(live.netUp);
+  return "";
+}
+const valueOf = it => it.live ? fmtLive(it.live) : (it.value || "");
+function refreshLive() {
+  if (screen !== "list") return;
+  const items = entries[sel].tabs[tab].items;
+  [...rowsEl.children].forEach((r, i) => { r.querySelector(".vl").textContent = valueOf(items[i]); });
+  const sub = $("#detail .sub"); if (sub) sub.textContent = valueOf(items[lsel]);
+}
+
+// Canción en reproducción
+function setNowPlaying(d) {
+  const el = $("#np");
+  if (W_.nowplaying !== false && d && d.title) { el.textContent = "♪ " + (d.artist ? d.artist + " — " : "") + d.title; el.style.opacity = d.playing ? 1 : .55; }
+  else el.textContent = "";
+}
+
+// Clima (Open-Meteo, sin clave). Ciudad en user.json → widgets.weather.city
+const WX = { 0: ["Despejado", "Clear"], 1: ["Mayormente despejado", "Mostly clear"], 2: ["Parcialmente nublado", "Partly cloudy"], 3: ["Nublado", "Overcast"],
+  45: ["Niebla", "Fog"], 48: ["Niebla", "Fog"], 51: ["Llovizna", "Drizzle"], 53: ["Llovizna", "Drizzle"], 55: ["Llovizna", "Drizzle"],
+  61: ["Lluvia", "Rain"], 63: ["Lluvia", "Rain"], 65: ["Lluvia fuerte", "Heavy rain"], 71: ["Nieve", "Snow"], 73: ["Nieve", "Snow"], 75: ["Nieve fuerte", "Heavy snow"],
+  80: ["Chubascos", "Showers"], 81: ["Chubascos", "Showers"], 82: ["Chubascos fuertes", "Heavy showers"], 95: ["Tormenta", "Thunderstorm"], 96: ["Tormenta", "Thunderstorm"], 99: ["Tormenta", "Thunderstorm"] };
+let wxCoords = null, wxAt = 0;
+async function updateWeather() {
+  const cfg = W_.weather || {};
+  if (!cfg.city && cfg.lat == null) { $("#wx").textContent = ""; return; }
+  try {
+    if (!wxCoords) {
+      if (cfg.lat != null) wxCoords = { lat: cfg.lat, lon: cfg.lon, name: cfg.city || "" };
+      else {
+        const g = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cfg.city)}&count=1&language=${es ? "es" : "en"}`)).json();
+        if (!g.results || !g.results.length) { diagSet("wx", `clima: ciudad no encontrada «${cfg.city}»`); return; }
+        wxCoords = { lat: g.results[0].latitude, lon: g.results[0].longitude, name: g.results[0].name };
+      }
+    }
+    const w = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${wxCoords.lat}&longitude=${wxCoords.lon}&current=temperature_2m,weather_code&timezone=auto`)).json();
+    const d = WX[w.current.weather_code] || ["", ""];
+    $("#wx").textContent = `${Math.round(w.current.temperature_2m)}°C · ${d[es ? 0 : 1]} · ${wxCoords.name}`;
+    wxAt = Date.now(); diagSet("wx", "clima: ok " + new Date().toLocaleTimeString("en-GB"));
+  } catch (e) { diagSet("wx", "clima: sin red"); }
+}
+setInterval(() => { if (!paused && Date.now() - wxAt > 30 * 60e3) updateWeather(); }, 60e3);
+updateWeather();
+
+// Ecualizador: barras en el borde inferior, sobre todo el ancho de la ventana
+function drawEq() {
+  const n = audio.bands.length, W = 1920 + 2 * ox, bw = W / n, base = 1080 + oy, w = bw * .62;
+  ctx.fillStyle = "rgba(255,254,251,.42)";
+  for (let i = 0; i < n; i++) {
+    const h = 14 + audio.bands[i] * 150;
+    ctx.beginPath(); ctx.roundRect(-ox + i * bw + (bw - w) / 2, base - h, w, h + 20, [w / 2, w / 2, 0, 0]); ctx.fill();
+  }
+}
+
 // ------------------------------------------------------------ fondo animado (canvas)
 function smooth(pts) {
   ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
@@ -276,7 +370,9 @@ function drawRibbons(t) {
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   const amp = 1 + audio.mid * 1.8, px = pmx * 26, py = pmy * 18;
   RIBBONS.forEach((R, k) => {
-    const pts = R.pts.map((p, i) => [p[0] + Math.cos(t * .5 + i * 1.7 + k) * 14 + px * (1 + k * .2), p[1] + Math.sin(t * .8 + i * 1.3 + k * 2) * 20 * amp + py]);
+    // los extremos que salen de la zona de diseño se alargan hasta el borde real de la ventana
+    const ext = p => [p[0] <= 0 ? p[0] - ox : p[0] >= 1900 ? p[0] + ox : p[0], p[1] <= 0 ? p[1] - oy : p[1] >= 1080 ? p[1] + oy : p[1]];
+    const pts = R.pts.map(ext).map((p, i) => [p[0] + Math.cos(t * .5 + i * 1.7 + k) * 14 + px * (1 + k * .2), p[1] + Math.sin(t * .8 + i * 1.3 + k * 2) * 20 * amp + py]);
     R.cols.forEach((c, j) => {
       ctx.save(); ctx.translate(0, R.dy[j]); ctx.strokeStyle = P[c]; ctx.lineWidth = R.w * (1 + audio.bass * .22);
       smooth(pts); ctx.stroke(); ctx.restore();
@@ -293,7 +389,7 @@ function wavyFill(cx, cy, r, t, ph, n, a) {
   ctx.closePath();
 }
 function drawWaves(t) {
-  ctx.fillStyle = P.blue; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillStyle = P.blue; ctx.fillRect(-ox, -oy, 1920 + 2 * ox, 1080 + 2 * oy);
   const cx = -260 + pmx * 40, cy = 1330 + pmy * 30, b = audio.bass * 26;
   const rings = [
     [P.blueDeep, 2260], [P.rose, 1960], [P.brown, 1905], [P.yellow, 1860], [P.rose, 1790], [P.brown, 1745], [P.orange, 1690],
@@ -306,23 +402,50 @@ function drawWaves(t) {
 
 let last = 0;
 function frame(ms) {
+  if (paused) return;                       // pausa inteligente: el bucle se detiene del todo
+  drawn++;
+  if (ms - fpsMark >= 1000) {
+    diagSet("fps", `fps: ${Math.round((drawn - fpsDrawn) * 1000 / (ms - fpsMark))}`);
+    diagSet("audio", "audio: " + (performance.now() - audio.nativeAt < 1500 ? "real (Windows)" : "simulado"));
+    fpsMark = ms; fpsDrawn = drawn;
+  }
   const t = ms / 1000;
   pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
   pollAudio(t);
   stage.style.setProperty("--beat", audio.bass.toFixed(3));
   if (screen !== "hud") {
-    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-    ctx.clearRect(0, 0, 1920, 1080);
-    if (screen === "menu") drawRibbons(t); else drawWaves(t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * scale * dpr, oy * scale * dpr);
+    if (screen === "menu") { drawRibbons(t); if (EQ) drawEq(); } else drawWaves(t);
   } else if (last !== 0 && lastScreen !== "hud") { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
   lastScreen = screen; last = ms;
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
 let lastScreen = "hud";
 
 // ------------------------------------------------------------ arranque
 buildMenu();
-setScreen("hud");
+if (OVERLAY) {
+  // El overlay siempre se muestra en el menú principal (no hay pantalla de "reposo").
+  const reset = () => { busy = false; wipeEl.innerHTML = ""; setScreen("menu"); renderMenu(true); };
+  T.event.listen("overlay-shown", reset);
+  T.event.listen("overlay-hidden", () => { busy = false; wipeEl.innerHTML = ""; setScreen("menu"); });
+  addEventListener("contextmenu", e => { e.preventDefault(); if (!busy) back(); });   // clic derecho = volver
+  // Datos nativos (Rust): pausa, sistema, audio real, canción
+  T.event.listen("pause-changed", e => setPaused(e.payload.paused, e.payload.reason));
+  T.event.listen("sysinfo", e => { Object.assign(live, e.payload); refreshLive(); });
+  T.event.listen("audio", e => { const d = e.payload; audio.bands = d.bands; audio.bass = d.bass; audio.mid = d.mid; audio.hi = d.hi; audio.nativeAt = performance.now(); });
+  T.event.listen("nowplaying", e => setNowPlaying(e.payload));
+  const logs = [];
+  T.event.listen("native-log", e => { logs.push(e.payload); if (logs.length > 3) logs.shift(); diagSet("log", logs.join("\n")); });
+  // Panel de diagnóstico (tecla D para ocultar/mostrar)
+  diagEl = document.createElement("pre");
+  diagEl.style.cssText = "position:fixed;left:8px;top:8px;z-index:999;margin:0;padding:8px 12px;background:rgba(0,0,0,.78);color:#8f8;font:13px/1.4 monospace;white-space:pre-wrap;max-width:55vw;pointer-events:none";
+  document.body.appendChild(diagEl); diagSet("fps", "fps: …");
+  addEventListener("keydown", e => { if (e.key === "d" || e.key === "D") diagEl.style.display = diagEl.style.display === "none" ? "block" : "none"; });
+  setScreen("menu"); renderMenu(true);
+} else setScreen("hud");
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { fitMenuText(); });
 requestAnimationFrame(frame);
 

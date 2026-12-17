@@ -11,12 +11,19 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "P6 Menu",
         "width": 1280,
         "height": 720,
-        "resizable": true,
+        "visible": false,
+        "decorations": false,
+        "alwaysOnTop": false,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
         "fullscreen": false,
-        "decorations": true
+        "backgroundColor": "#000000",
+        "alwaysOnBottom": true
       }
     ],
     "security": {

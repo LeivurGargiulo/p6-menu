@@ -9,7 +9,8 @@
 html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Groovy",system-ui,sans-serif;color:var(--white);user-select:none}
 
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#222}
-#bg,#tint,#fx{position:absolute;inset:0;width:1920px;height:1080px}
+#bg,#tint,#fx{position:absolute;inset:0;width:100%;height:100%}
+#ui{position:absolute;left:var(--ox,0px);top:var(--oy,0px);width:1920px;height:1080px}
 #bg{
   background:
     radial-gradient(ellipse 60% 40% at 50% 38%,rgba(255,200,120,.55),transparent 70%),
@@ -46,6 +47,8 @@ body[data-screen="list"] #list{display:block}
 
 /* ---------------- MENÚ ---------------- */
 .clock{position:absolute;left:70px;bottom:60px;transform:rotate(-7deg);transform-origin:left bottom}
+#clkExtra{position:absolute;left:14px;bottom:100%;margin-bottom:6px;font-size:40px;line-height:1.2;color:var(--white);text-shadow:3px 3px 0 var(--green);white-space:nowrap}
+#clkExtra>div:empty{display:none}
 #clkTime{font-size:250px;line-height:.9;color:var(--green);text-shadow:8px 8px 0 rgba(255,254,251,.9);letter-spacing:-4px}
 #clkDate{font-size:80px;margin-top:6px;color:var(--white);text-shadow:5px 5px 0 var(--green);padding-left:14px}
 
@@ -97,7 +100,7 @@ body[data-screen="list"] #list{display:block}
 
 /* ---------------- WIPE / TOAST / TECLAS ---------------- */
 #wipe{position:absolute;inset:0;pointer-events:none;z-index:50}
-#wipe .line{position:absolute;left:0;right:0;top:536px;height:8px;background:var(--yellow);transform:scaleX(0);transform-origin:left}
+#wipe .line{position:absolute;left:0;right:0;top:calc(50% - 4px);height:8px;background:var(--yellow);transform:scaleX(0);transform-origin:left}
 #wipe .band{position:absolute;left:0;right:0;transform:scaleY(0)}
 #toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%) rotate(-2deg);font-size:44px;background:var(--white);color:var(--green);
   padding:8px 44px 14px;border-radius:44px;border:6px solid var(--pink);box-shadow:6px 7px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .25s;z-index:60;pointer-events:none}

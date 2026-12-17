@@ -49,49 +49,49 @@
           "items": [
             {
               "name": "Firefox",
-              "value": "x01",
+              "value": "",
               "icon": "#FF7A18",
               "cmd": "firefox"
             },
             {
               "name": "Brave",
-              "value": "x01",
+              "value": "",
               "icon": "#FB542B",
               "cmd": "brave"
             },
             {
               "name": "Spotify",
-              "value": "x01",
+              "value": "",
               "icon": "#1DB954",
               "cmd": "spotify"
             },
             {
               "name": "Discord",
-              "value": "x01",
+              "value": "",
               "icon": "#5865F2",
               "cmd": "discord"
             },
             {
               "name": "Steam",
-              "value": "x01",
+              "value": "",
               "icon": "#1B2838",
               "cmd": "steam"
             },
             {
               "name": "VS Code",
-              "value": "x01",
+              "value": "",
               "icon": "#007ACC",
               "cmd": "code"
             },
             {
               "name": "Explorer",
-              "value": "x01",
+              "value": "",
               "icon": "#FCB515",
               "cmd": "explorer"
             },
             {
               "name": "Terminal",
-              "value": "x01",
+              "value": "",
               "icon": "#343C32",
               "cmd": "wt"
             }
@@ -102,25 +102,25 @@
           "items": [
             {
               "name": "Calculator",
-              "value": "x01",
+              "value": "",
               "icon": "#FCB515",
               "cmd": "calc"
             },
             {
               "name": "Notepad",
-              "value": "x01",
+              "value": "",
               "icon": "#5784B5",
               "cmd": "notepad"
             },
             {
               "name": "Paint",
-              "value": "x01",
+              "value": "",
               "icon": "#FF3D8B",
               "cmd": "mspaint"
             },
             {
               "name": "Settings",
-              "value": "x01",
+              "value": "",
               "icon": "#35BCCC",
               "cmd": "ms-settings:"
             }
@@ -138,28 +138,27 @@
           "items": [
             {
               "name": "CPU",
-              "value": "37%",
-              "icon": "#FF3D8B"
+              "value": "",
+              "icon": "#FF3D8B",
+              "live": "cpu"
             },
             {
               "name": "RAM",
-              "value": "11 GB",
-              "icon": "#35BCCC"
-            },
-            {
-              "name": "GPU",
-              "value": "24%",
-              "icon": "#FCB515"
+              "value": "",
+              "icon": "#35BCCC",
+              "live": "ram"
             },
             {
               "name": "Disk",
-              "value": "212 GB",
-              "icon": "#5784B5"
+              "value": "",
+              "icon": "#5784B5",
+              "live": "disk"
             },
             {
               "name": "Network",
-              "value": "OK",
-              "icon": "#1DB954"
+              "value": "",
+              "icon": "#1DB954",
+              "live": "net"
             }
           ]
         }
@@ -321,5 +320,12 @@
         }
       ]
     }
-  ]
+  ],
+  "widgets": {
+    "equalizer": true,
+    "nowplaying": true,
+    "weather": {
+      "city": "Buenos Aires"
+    }
+  }
 }
