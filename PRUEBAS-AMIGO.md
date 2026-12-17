@@ -7,10 +7,10 @@ En la VM de pruebas **no hay GPU**, así que estas pruebas son las únicas que d
 - Descargar e instalar la versión que se le pase (instalador o `.exe`). Si es el `.exe` suelto, ejecutarlo.
 - El icono de **P6 Menu** aparece junto al reloj (puede estar en la flecha ^ de iconos ocultos).
 - Para ver el menú: **clic en ese icono**. (No hay atajo de teclado a propósito.)
-- Para ver los datos técnicos: con el menú delante, pulsar la tecla **D** (sale un panel verde arriba a la izquierda).
+- Para ver los datos técnicos: **Preferencias → Avanzado → Panel de desarrollo** (sale un panel verde arriba a la izquierda).
 
 ## 2. Lo más importante: ¿usa la tarjeta gráfica?
-1. Con el menú visible pulsar **D** y hacer una **captura de pantalla** del panel.
+1. Con el panel de desarrollo activado y el menú visible, hacer una **captura de pantalla** del panel.
    - La línea `gpu:` debe decir algo como `NVIDIA … Direct3D11` y `✓ aceleración por hardware`.
    - Si dice `⚠ POR SOFTWARE`, avisar: hay que cambiar algo.
 2. Abrir el **Administrador de tareas** (Ctrl+Mayús+Esc) → pestaña **Procesos** → clic derecho en la cabecera → activar las columnas **GPU** y **Motor de GPU**.
@@ -37,7 +37,18 @@ Importante: ¿**baja los fps del juego** con el menú detrás? (comparar el cont
 - Activar **Iniciar con Windows**, reiniciar el PC y comprobar que arranca solo, **sin tapar** el escritorio ni robar el foco.
 - Desinstalar y comprobar que desaparece (también del inicio automático).
 
+## 4b. Modo Escritorio (fondo animado con widgets)
+Se activa en **Preferencias → Modo → Escritorio** o con el icono de la bandeja (clic derecho → *Cambiar modo*).
+Para editar: clic derecho en el icono → **Editar escritorio…**
+- Arrastrar y redimensionar (por las esquinas) los widgets: reloj, clima, sistema, lanzador, música. Añadir con **＋ Widget**.
+- **🖼 Fondo**: probar los shaders, una imagen/GIF/vídeo propio y **Wallpaper Engine → Buscar en este PC**.
+  Importar 2–3 fondos de los suyos (tipo **Vídeo** o **Web**; los *Scene* aún no): ¿se ven bien? ¿las propiedades funcionan?
+- ¿Los botones de música (anterior / pausa / siguiente) controlan Spotify/YouTube/lo que suene?
+- Con **dos monitores**: cada uno debe poder tener su fondo y sus widgets (se edita a la vez en ambos).
+- Abrir un juego a pantalla completa: el fondo debe **pausarse** (CPU/GPU ≈ 0 %). Medir con y sin shaders.
+- Anotar qué fondo de Wallpaper Engine **no** funciona (y de qué tipo es) para ver si se puede arreglar.
+
 ## 5. Qué devolver
-- Capturas: panel `D` (GPU), Administrador de tareas con GPU, y cualquier cosa rara.
+- Capturas: panel de desarrollo (GPU), Administrador de tareas con GPU, y cualquier cosa rara.
 - Modelo exacto de la tarjeta gráfica y versión del driver NVIDIA.
 - Si algo falla: qué hizo, qué esperaba, qué pasó. Si el programa dice «no se pudo iniciar», captura del mensaje.

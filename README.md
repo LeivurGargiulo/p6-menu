@@ -48,6 +48,22 @@ Opciones de rendimiento por preset: `sceneFps` (fps del fondo), `bob:false` (let
 Los 14 presets nuevos son diseños originales *inspirados* en la paleta y el ambiente de los vídeos de referencia (no se incluye ningún asset ni música de los juegos).
 Probar uno en el navegador: `npm run web` y abrir `index.html?preset=<id>&screen=menu`.
 
+## Modo Escritorio (estilo Wallpaper Engine)
+
+Además del menú Persona hay un segundo modo: un **fondo animado con widgets** que se colocan libremente. Se elige en
+*Preferencias → Modo* o desde la bandeja, y se edita con *Editar escritorio…* (arrastrar, redimensionar, panel de opciones).
+
+- **Un diseño por monitor** (una ventana por pantalla, abajo de todo; la barra de tareas sigue visible). Se guarda en
+  `%APPDATA%\com.p6menu.app\desktop.json`.
+- **Fondos**: imagen/GIF/vídeo (mp4, webm), **shaders WebGL** incluidos (7) o propios (GLSL / Shadertoy `mainImage`),
+  páginas **HTML** y fondos de **Wallpaper Engine** de tipo *Vídeo* y *Web* (la app los busca en Steam y los copia;
+  se emula `wallpaperPropertyListener`, el audio y las propiedades). Los *Scene* y *Application* no se admiten.
+- **Widgets**: reloj (digital/analógico), clima, sistema, lanzador de apps, música (con ecualizador y teclas multimedia).
+  Cada widget tiene fondo, color, letra y opacidad. Se añaden nuevos tipos en `web/desktop/widgets.js`.
+- **Rendimiento**: los fondos se pausan con juegos a pantalla completa; si una ventana tapa un monitor solo se pausa ese.
+  Los shaders se dibujan a escala y fps ajustables (por defecto 60 % de resolución, 30 fps).
+- Archivos: `web/desktop/` (motor, fondos, widgets, edición) y `src-tauri/src/wall.rs` (protocolo `wall://` e importador).
+
 ## Hoja de ruta
 Decisión (dic 2026): **app superpuesta**, no reemplazo del shell. Debe respetar la barra de tareas, abrir en el monitor derecho
 (ocupando el área de trabajo, sin taparla) y desinstalarse como cualquier programa. Reemplazar el shell queda como opción futura.
