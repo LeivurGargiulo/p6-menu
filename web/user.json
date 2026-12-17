@@ -107,49 +107,6 @@
       ]
     },
     {
-      "id": "amigos",
-      "label": "AMIGOS",
-      "desc": "CHATS",
-      "title": "¿A QUIÉN?",
-      "tabs": [
-        {
-          "name": "PRONTO",
-          "items": [
-            {
-              "name": "Próximamente",
-              "value": "",
-              "icon": "#8a7aa8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "calendar",
-      "label": "CALENDARIO",
-      "desc": "AGENDA",
-      "title": "¿QUÉ HAY HOY?",
-      "tabs": [
-        {
-          "name": "HOY",
-          "items": [
-            {
-              "name": "Abrir calendario",
-              "value": "",
-              "icon": "#FCB515",
-              "cmd": "outlookcal:"
-            },
-            {
-              "name": "Alarmas y reloj",
-              "value": "",
-              "icon": "#FF3D8B",
-              "cmd": "ms-clock:"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "musica",
       "label": "MÚSICA",
       "desc": "REPRODUCTOR",
@@ -168,44 +125,8 @@
       ]
     },
     {
-      "id": "notas",
-      "label": "NOTAS",
-      "desc": "APUNTES",
-      "title": "¿QUÉ ANOTAR?",
-      "tabs": [
-        {
-          "name": "PRONTO",
-          "items": [
-            {
-              "name": "Próximamente",
-              "value": "",
-              "icon": "#8a7aa8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "extras",
-      "label": "EXTRAS",
-      "desc": "PRONTO",
-      "title": "¿QUÉ MÁS?",
-      "tabs": [
-        {
-          "name": "PRONTO",
-          "items": [
-            {
-              "name": "Próximamente",
-              "value": "",
-              "icon": "#8a7aa8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "system",
-      "label": "SISTEMA",
+      "id": "status",
+      "label": "ESTADO",
       "desc": "TU PC",
       "title": "TU PC",
       "tabs": [
@@ -237,9 +158,17 @@
               "live": "net"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "AJUSTES",
+      "desc": "WINDOWS",
+      "title": "¿QUÉ AJUSTAR?",
+      "tabs": [
         {
-          "name": "AJUSTES",
+          "name": "WINDOWS",
           "items": [
             {
               "name": "Pantalla",
@@ -266,7 +195,15 @@
               "cmd": "ms-settings:personalization"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "label": "ENERGÍA",
+      "desc": "APAGAR",
+      "title": "¿SEGURO?",
+      "tabs": [
         {
           "name": "ENERGÍA",
           "items": [
