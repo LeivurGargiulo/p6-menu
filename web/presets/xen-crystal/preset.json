@@ -1,0 +1,528 @@
+{
+  "id": "xen-crystal",
+  "name": "Cristales",
+  "description": "Cristales flotantes con luz turquesa y morada",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "100 900",
+    "style": "normal"
+  },
+  "palette": {
+    "void": "#070418",
+    "violet": "#4a22b8",
+    "deep": "#1b0c5a",
+    "teal": "#22e6e0",
+    "pink": "#ff5ad0",
+    "white": "#eafcff"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#eafcff",
+    "ink-sel": "#22e6e0",
+    "dark": "#070418",
+    "bg-base": "#070418",
+    "item-case": "uppercase",
+    "item-spacing": ".08em",
+    "item-shadow": "0 0 8px rgba(34,230,224,.4)",
+    "item-sel-shadow": "0 0 11px rgba(34,230,224,.8)",
+    "desc-c": "#ff5ad0",
+    "clock-c": "#eafcff",
+    "clock-shadow": "0 0 14px rgba(34,230,224,.6)",
+    "date-c": "#22e6e0",
+    "date-shadow": "none",
+    "wx-c": "#22e6e0",
+    "wx-shadow": "none",
+    "clock-rot": "0deg",
+    "clock-size": "210px",
+    "title-c": "#eafcff",
+    "title-shadow": "0 0 13px rgba(34,230,224,.6)",
+    "title-size": "92px",
+    "title-rot": "0deg",
+    "tab-bg": "rgba(7,4,24,.8)",
+    "tab-bd": "#22e6e0",
+    "tab-c": "#eafcff",
+    "tab-radius": "10px",
+    "tab-rot": "0deg",
+    "row-c": "#eafcff",
+    "row-shadow": "0 0 6px rgba(0,0,0,.6)",
+    "row-radius": "10px",
+    "row-sel-bg": "rgba(34,230,224,.18)",
+    "row-sel-bd": "#22e6e0",
+    "row-sel-c": "#ffffff",
+    "row-sel-shadow": "0 0 15px rgba(34,230,224,.45)",
+    "detail-shadow": "0 0 12px rgba(34,230,224,.6)",
+    "detail-sub-c": "#ff5ad0",
+    "detail-rot": "0deg",
+    "key-c": "#070418",
+    "toast-bg": "#070418",
+    "toast-c": "#eafcff",
+    "toast-bd": "#22e6e0",
+    "wipe-line": "#22e6e0",
+    "bob-rot": "0deg"
+  },
+  "background": "",
+  "wipe": {
+    "type": "fade",
+    "color": "void"
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1500,
+        "y": 200,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1500,
+        "y": 330,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1500,
+        "y": 460,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1500,
+        "y": 590,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1500,
+        "y": 720,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1500,
+        "y": 850,
+        "r": 0,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 84,
+  "sceneFps": 15,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "void"
+          ],
+          [
+            0.6,
+            "deep"
+          ],
+          [
+            1,
+            "#2a0f7a"
+          ]
+        ]
+      },
+      {
+        "type": "gradient",
+        "kind": "radial",
+        "cx": 960,
+        "cy": 330,
+        "r": 780,
+        "stops": [
+          [
+            0,
+            "rgba(34,230,224,.85)"
+          ],
+          [
+            0.35,
+            "rgba(74,34,184,.5)"
+          ],
+          [
+            1,
+            "rgba(7,4,24,0)"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          960,
+          330
+        ],
+        "angle": 90,
+        "spread": 360,
+        "count": 14,
+        "color": "teal",
+        "alpha": 0.1,
+        "sway": 4,
+        "length": 1500,
+        "width": 2.4
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                -100,
+                300
+              ],
+              [
+                260,
+                420
+              ],
+              [
+                120,
+                780
+              ],
+              [
+                -100,
+                700
+              ]
+            ],
+            "color": "violet",
+            "alpha": 0.4
+          },
+          {
+            "pts": [
+              [
+                1760,
+                200
+              ],
+              [
+                2100,
+                160
+              ],
+              [
+                2100,
+                700
+              ],
+              [
+                1860,
+                560
+              ]
+            ],
+            "color": "violet",
+            "alpha": 0.4
+          },
+          {
+            "pts": [
+              [
+                300,
+                1100
+              ],
+              [
+                700,
+                900
+              ],
+              [
+                1000,
+                1100
+              ]
+            ],
+            "color": "void",
+            "alpha": 0.7
+          },
+          {
+            "pts": [
+              [
+                1300,
+                1100
+              ],
+              [
+                1650,
+                880
+              ],
+              [
+                2100,
+                1100
+              ]
+            ],
+            "color": "void",
+            "alpha": 0.7
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 45,
+        "colors": [
+          "teal",
+          "pink",
+          "white"
+        ],
+        "size": [
+          2,
+          5
+        ],
+        "shape": "glow",
+        "vy": -10,
+        "sway": 16,
+        "twinkle": 1.4,
+        "alpha": 0.8
+      },
+      {
+        "type": "eq",
+        "color": "rgba(34,230,224,.3)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "vignette",
+        "strength": 0.55
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "void"
+          ],
+          [
+            0.6,
+            "deep"
+          ],
+          [
+            1,
+            "#2a0f7a"
+          ]
+        ]
+      },
+      {
+        "type": "gradient",
+        "kind": "radial",
+        "cx": 960,
+        "cy": 330,
+        "r": 780,
+        "stops": [
+          [
+            0,
+            "rgba(34,230,224,.85)"
+          ],
+          [
+            0.35,
+            "rgba(74,34,184,.5)"
+          ],
+          [
+            1,
+            "rgba(7,4,24,0)"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          960,
+          330
+        ],
+        "angle": 90,
+        "spread": 360,
+        "count": 14,
+        "color": "teal",
+        "alpha": 0.1,
+        "sway": 4,
+        "length": 1500,
+        "width": 2.4
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                -100,
+                300
+              ],
+              [
+                260,
+                420
+              ],
+              [
+                120,
+                780
+              ],
+              [
+                -100,
+                700
+              ]
+            ],
+            "color": "violet",
+            "alpha": 0.4
+          },
+          {
+            "pts": [
+              [
+                1760,
+                200
+              ],
+              [
+                2100,
+                160
+              ],
+              [
+                2100,
+                700
+              ],
+              [
+                1860,
+                560
+              ]
+            ],
+            "color": "violet",
+            "alpha": 0.4
+          },
+          {
+            "pts": [
+              [
+                300,
+                1100
+              ],
+              [
+                700,
+                900
+              ],
+              [
+                1000,
+                1100
+              ]
+            ],
+            "color": "void",
+            "alpha": 0.7
+          },
+          {
+            "pts": [
+              [
+                1300,
+                1100
+              ],
+              [
+                1650,
+                880
+              ],
+              [
+                2100,
+                1100
+              ]
+            ],
+            "color": "void",
+            "alpha": 0.7
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 45,
+        "colors": [
+          "teal",
+          "pink",
+          "white"
+        ],
+        "size": [
+          2,
+          5
+        ],
+        "shape": "glow",
+        "vy": -10,
+        "sway": 16,
+        "twinkle": 1.4,
+        "alpha": 0.8
+      },
+      {
+        "type": "vignette",
+        "strength": 0.55
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.3)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 0,
+    "pow": 1,
+    "y0": 290,
+    "dy": 78,
+    "r0": 0,
+    "dr": 0
+  }
+}
