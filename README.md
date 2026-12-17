@@ -45,7 +45,7 @@ propia `fonts/font.ttf` (+ `OFL.txt`) y un `style.css` opcional. El motor (`web/
 stripes, circles, polygons, silhouette, grid, scanlines, vignette, grain, text, eq) y `core.js`.
 Opciones de rendimiento por preset: `sceneFps` (fps del fondo), `bob:false` (letras quietas), `beat:false` (el texto no late con la música),
 `wipe.type:"fade"`. Las capas estáticas se dibujan una vez; una escena sin movimiento no cuesta nada por cuadro.
-Los 13 presets nuevos son diseños originales *inspirados* en la paleta y el ambiente de los vídeos de referencia (no se incluye ningún asset ni música de los juegos).
+Los 14 presets nuevos son diseños originales *inspirados* en la paleta y el ambiente de los vídeos de referencia (no se incluye ningún asset ni música de los juegos).
 Probar uno en el navegador: `npm run web` y abrir `index.html?preset=<id>&screen=menu`.
 
 ## Hoja de ruta

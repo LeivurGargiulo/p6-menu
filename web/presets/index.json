@@ -54,5 +54,9 @@
   {
     "id": "ori-spirit",
     "name": "Espíritu del bosque"
+  },
+  {
+    "id": "aperture-hud",
+    "name": "Cámara de pruebas"
   }
 ]
