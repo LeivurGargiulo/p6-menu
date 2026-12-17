@@ -1,0 +1,366 @@
+{
+  "id": "nier-fortress",
+  "name": "Fortaleza dorada",
+  "description": "Luz dorada entre ruinas cubiertas de verde",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "600",
+    "style": "normal"
+  },
+  "palette": {
+    "cream": "#f3efcf",
+    "light": "#fff9d6",
+    "olive": "#7d8a35",
+    "moss": "#3b4a1c",
+    "dark": "#10150a",
+    "gold": "#d8d070",
+    "black": "#07090a"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#f3efcf",
+    "ink-sel": "#ffffff",
+    "dark": "#10150a",
+    "bg-base": "#10150a",
+    "item-case": "uppercase",
+    "item-spacing": ".22em",
+    "item-weight": "700",
+    "item-shadow": "0 2px 6px rgba(0,0,0,.65)",
+    "item-sel-shadow": "0 2px 8px rgba(0,0,0,.8)",
+    "desc-c": "#d8d070",
+    "clock-c": "#f3efcf",
+    "clock-shadow": "0 3px 10px rgba(0,0,0,.6)",
+    "date-c": "#f3efcf",
+    "date-shadow": "0 2px 6px rgba(0,0,0,.6)",
+    "wx-c": "#f3efcf",
+    "wx-shadow": "0 2px 6px rgba(0,0,0,.7)",
+    "clock-rot": "0deg",
+    "clock-size": "220px",
+    "title-c": "#f3efcf",
+    "title-shadow": "0 2px 9px rgba(0,0,0,.7)",
+    "title-size": "92px",
+    "title-rot": "0deg",
+    "tab-bg": "rgba(16,21,10,.75)",
+    "tab-bd": "#d8d070",
+    "tab-c": "#f3efcf",
+    "tab-radius": "2px",
+    "tab-rot": "0deg",
+    "row-c": "#f3efcf",
+    "row-shadow": "0 2px 6px rgba(0,0,0,.7)",
+    "row-radius": "2px",
+    "row-sel-bg": "rgba(243,239,207,.92)",
+    "row-sel-bd": "#d8d070",
+    "row-sel-c": "#10150a",
+    "row-sel-shadow": "0 4px 13px rgba(0,0,0,.45)",
+    "detail-shadow": "0 2px 9px rgba(0,0,0,.7)",
+    "detail-sub-c": "#d8d070",
+    "detail-rot": "0deg",
+    "big-bd": "#f3efcf",
+    "key-bg": "#f3efcf",
+    "key-c": "#10150a",
+    "toast-bg": "#10150a",
+    "toast-c": "#f3efcf",
+    "toast-bd": "#d8d070",
+    "wipe-line": "#d8d070",
+    "bob-rot": "0deg"
+  },
+  "background": "",
+  "wipe": {
+    "type": "fade",
+    "color": "dark"
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1560,
+        "y": 210,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 340,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 470,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 600,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 730,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 860,
+        "r": 0,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 88,
+  "sceneFps": 15,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "kind": "radial",
+        "cx": 980,
+        "cy": 60,
+        "r": 1400,
+        "stops": [
+          [
+            0,
+            "light"
+          ],
+          [
+            0.22,
+            "gold"
+          ],
+          [
+            0.6,
+            "olive"
+          ],
+          [
+            1,
+            "dark"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          980,
+          -80
+        ],
+        "angle": 90,
+        "spread": 70,
+        "count": 16,
+        "color": "light",
+        "alpha": 0.2,
+        "sway": 2.2,
+        "width": 2.2,
+        "length": 1900
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "moss",
+        "alpha": 0.8,
+        "base": 1100,
+        "height": 300,
+        "seed": 2
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "black",
+        "alpha": 0.92,
+        "base": 1140,
+        "height": 240,
+        "seed": 8
+      },
+      {
+        "type": "particles",
+        "count": 50,
+        "colors": [
+          "light"
+        ],
+        "size": [
+          1.5,
+          3.5
+        ],
+        "shape": "glow",
+        "vy": -7,
+        "sway": 20,
+        "twinkle": 0.9,
+        "alpha": 0.7
+      },
+      {
+        "type": "eq",
+        "color": "rgba(243,239,207,.25)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "vignette",
+        "strength": 0.5
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "kind": "radial",
+        "cx": 980,
+        "cy": 60,
+        "r": 1400,
+        "stops": [
+          [
+            0,
+            "light"
+          ],
+          [
+            0.22,
+            "gold"
+          ],
+          [
+            0.6,
+            "olive"
+          ],
+          [
+            1,
+            "dark"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          980,
+          -80
+        ],
+        "angle": 90,
+        "spread": 70,
+        "count": 16,
+        "color": "light",
+        "alpha": 0.2,
+        "sway": 2.2,
+        "width": 2.2,
+        "length": 1900
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "moss",
+        "alpha": 0.8,
+        "base": 1100,
+        "height": 300,
+        "seed": 2
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "black",
+        "alpha": 0.92,
+        "base": 1140,
+        "height": 240,
+        "seed": 8
+      },
+      {
+        "type": "particles",
+        "count": 50,
+        "colors": [
+          "light"
+        ],
+        "size": [
+          1.5,
+          3.5
+        ],
+        "shape": "glow",
+        "vy": -7,
+        "sway": 20,
+        "twinkle": 0.9,
+        "alpha": 0.7
+      },
+      {
+        "type": "vignette",
+        "strength": 0.5
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.35)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 0,
+    "pow": 1,
+    "y0": 290,
+    "dy": 78,
+    "r0": 0,
+    "dr": 0
+  }
+}
