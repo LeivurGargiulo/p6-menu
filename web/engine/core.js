@@ -13,18 +13,20 @@ const RS = Math.max(.4, Math.min(1, +PERF.renderScale || 1));
 const $ = s => document.querySelector(s);
 const stage = $("#stage"), cv = $("#fx"), ctx = cv.getContext("2d");
 const root = document.documentElement;
-for (const [k, v] of Object.entries({yellow:P.yellow,orange:P.orange,amber:P.amber,turq:P.turquoise,pink:P.pink,blue:P.blue,brown:P.brown,green:P.green,white:P.white}))
-  root.style.setProperty("--" + k, v);
+for (const [k, v] of Object.entries(P)) root.style.setProperty("--" + k, v);   // --<nombre> por cada color de la paleta
+// Variables de tema del preset (preset.json → theme): tipografía, colores de texto, sombras, formas...
+for (const [k, v] of Object.entries(C.preset.theme || {})) root.style.setProperty("--" + k, v);
 
 // ------------------------------------------------------------ escala
 // El diseño vive en una zona de 1920x1080 que se escala para caber (scale) y se centra (#ui).
 // El escenario (#stage) ocupa TODA la ventana: fondo y ondas llenan el sobrante (ox/oy, en unidades de diseño).
-let scale = 1, dpr = 1, ox = 0, oy = 0;
+let scale = 1, dpr = 1, ox = 0, oy = 0, dirty = true;   // dirty: hay que redibujar el lienzo (cambio de tamaño)
+const env = { P, audio: null, ox: 0, oy: 0, pmx: 0, pmy: 0 };   // lo que ven las capas (engine/layers.js)
 function fit() {
   scale = Math.min(innerWidth / 1920, innerHeight / 1080);
   dpr = (window.devicePixelRatio || 1) * RS;
   const W = innerWidth / scale, H = innerHeight / scale;
-  ox = (W - 1920) / 2; oy = (H - 1080) / 2;
+  ox = (W - 1920) / 2; oy = (H - 1080) / 2; env.ox = ox; env.oy = oy; dirty = true;
   stage.style.width = W + "px"; stage.style.height = H + "px";
   stage.style.setProperty("--ox", ox + "px"); stage.style.setProperty("--oy", oy + "px");
   stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
@@ -52,6 +54,7 @@ const setScreen = s => { screen = s; document.body.dataset.screen = s; updateKey
 
 // ------------------------------------------------------------ audio
 const audio = { bass: 0, mid: 0, hi: 0, mode: "sim", bands: new Array(32).fill(0), nativeAt: -1e9 };
+env.audio = audio;
 let actx = null, an = null, adata = null;
 function ensureCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); return actx; }
 async function startCapture() {
@@ -225,7 +228,7 @@ const lowerHost = () => T.core.invoke("lower_menu").catch(() => {});   // menú 
 
 // ------------------------------------------------------------ transiciones (wipe)
 const wipeEl = $("#wipe");
-const BANDS = () => [P.yellow, P.turquoise, P.pink, P.blue, P.yellow];
+const BANDS = () => { const c = (C.preset.wipe && C.preset.wipe.colors) || ["yellow", "turquoise", "pink", "blue", "yellow"]; return Array.from({ length: 5 }, (_, i) => P[c[i % c.length]] || c[i % c.length]); };
 function wipe(mid) {
   if (busy) return; busy = true;
   wipeEl.innerHTML = "";
@@ -393,64 +396,14 @@ async function updateWeather() {
 setInterval(() => { if (!paused && Date.now() - wxAt > 30 * 60e3) updateWeather(); }, 60e3);
 updateWeather();
 
-// Ecualizador: barras en el borde inferior, sobre todo el ancho de la ventana
-function drawEq() {
-  const n = audio.bands.length, W = 1920 + 2 * ox, bw = W / n, base = 1080 + oy, w = bw * .62;
-  ctx.fillStyle = "rgba(255,254,251,.42)";
-  for (let i = 0; i < n; i++) {
-    const h = 14 + audio.bands[i] * 150;
-    ctx.beginPath(); ctx.roundRect(-ox + i * bw + (bw - w) / 2, base - h, w, h + 20, [w / 2, w / 2, 0, 0]); ctx.fill();
-  }
-}
-
 // ------------------------------------------------------------ fondo animado (canvas)
-function smooth(pts) {
-  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-  for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
-  const l = pts[pts.length - 1]; ctx.lineTo(l[0], l[1]);
-}
 let mx = 0, my = 0, pmx = 0, pmy = 0;
 addEventListener("mousemove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 
-const RIBBONS = [
-  { pts: [[-200, 470], [120, 360], [400, 130], [760, 30], [1020, 120], [1300, 60], [1560, -60]], cols: ["yellow", "pink", "turquoise"], dy: [0, 56, 112], w: 58 },
-  { pts: [[-200, 780], [60, 600], [-60, 430]], cols: ["turquoise", "pink", "yellow"], dy: [0, 48, 96], w: 48 },
-  { pts: [[-200, 880], [220, 990], [560, 900], [880, 1000], [1240, 1130]], cols: ["blue"], dy: [0], w: 110 },
-  { pts: [[-200, 1010], [300, 1080], [700, 1020], [1100, 1140]], cols: ["blueDeep"], dy: [0], w: 70 }
-];
-function drawRibbons(t) {
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
-  const amp = 1 + audio.mid * 1.8, px = pmx * 26, py = pmy * 18;
-  RIBBONS.forEach((R, k) => {
-    // los extremos que salen de la zona de diseño se alargan hasta el borde real de la ventana
-    const ext = p => [p[0] <= 0 ? p[0] - ox : p[0] >= 1900 ? p[0] + ox : p[0], p[1] <= 0 ? p[1] - oy : p[1] >= 1080 ? p[1] + oy : p[1]];
-    const pts = R.pts.map(ext).map((p, i) => [p[0] + Math.cos(t * .5 + i * 1.7 + k) * 14 + px * (1 + k * .2), p[1] + Math.sin(t * .8 + i * 1.3 + k * 2) * 20 * amp + py]);
-    R.cols.forEach((c, j) => {
-      ctx.save(); ctx.translate(0, R.dy[j]); ctx.strokeStyle = P[c]; ctx.lineWidth = R.w * (1 + audio.bass * .22);
-      smooth(pts); ctx.stroke(); ctx.restore();
-    });
-  });
-}
-function wavyFill(cx, cy, r, t, ph, n, a) {
-  ctx.beginPath();
-  for (let th = 0; th <= Math.PI * 2 + .05; th += .035) {
-    const rr = r + a * Math.sin(n * th + ph + t * .6) + a * .5 * Math.sin((n + 3) * th - t * .4);
-    const x = cx + rr * Math.cos(th), y = cy + rr * Math.sin(th);
-    th === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-}
-function drawWaves(t) {
-  ctx.fillStyle = P.blue; ctx.fillRect(-ox, -oy, 1920 + 2 * ox, 1080 + 2 * oy);
-  const cx = -260 + pmx * 40, cy = 1330 + pmy * 30, b = audio.bass * 26;
-  const rings = [
-    [P.blueDeep, 2260], [P.rose, 1960], [P.brown, 1905], [P.yellow, 1860], [P.rose, 1790], [P.brown, 1745], [P.orange, 1690],
-    [P.yellow, 1420], [P.rose, 1380], [P.orange, 1330], [P.yellow, 1050], [P.amber, 1020], [P.orange, 985]
-  ];
-  rings.forEach(([c, r], i) => { ctx.fillStyle = c; wavyFill(cx, cy, r + b * (i % 3 === 0 ? 1 : .5), t + i, i * 1.3, 3 + (i % 3), 26 + audio.mid * 20); ctx.fill(); });
-  ctx.lineWidth = 12; ctx.strokeStyle = P.yellow;
-  [620, 790].forEach((r, i) => { wavyFill(cx, cy, r, t, i * 2, 4, 24); ctx.stroke(); });
-}
+// Escena del preset: capas por pantalla (preset.json → scene). Ver engine/layers.js
+const SC = C.preset.scene || {};
+const noEq = l => l.type !== "eq" || EQ;   // widgets.equalizer=false quita la capa del ecualizador (no cuesta nada)
+const scenes = { menu: P6Layers.compose((SC.menu || []).filter(noEq), env), list: P6Layers.compose((SC.list || []).filter(noEq), env) };
 
 let last = 0;
 let lastDraw = -1e9, lastBeat = "", costAcc = 0, lastPh = -1e9;
@@ -468,17 +421,22 @@ function frame(ms) {
     fpsMark = ms; fpsDrawn = drawn;
   }
   const t = ms / 1000;
-  pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
+  pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06; env.pmx = pmx; env.pmy = pmy;
   pollAudio(t);
   if (ms - lastPh > 80) { lastPh = ms; stage.style.setProperty("--ph", (t * 2 * Math.PI / 2.6).toFixed(2)); }   // fase del "respirar" de las letras (~12 Hz)
   const bv = audio.bass.toFixed(2);          // solo se toca la variable CSS si cambia (evita recalcular estilos)
   if (bv !== lastBeat) { lastBeat = bv; stage.style.setProperty("--beat", bv); }
-  if (screen !== "hud") {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * scale * dpr, oy * scale * dpr);
-    if (!OFF.has("canvas")) { if (screen === "menu") { drawRibbons(t); if (EQ && !OFF.has("eq")) drawEq(); } else drawWaves(t); }
-  } else if (last !== 0 && lastScreen !== "hud") { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+  const sc = scenes[screen];
+  if (sc && !OFF.has("canvas")) {
+    // Solo se vuelve a dibujar si hay capas con movimiento, o cambió el tamaño / la pantalla (escenas estáticas: coste cero)
+    if (sc.dynamic || dirty || screen !== lastScreen) {
+      const tf = [scale * dpr, 0, 0, scale * dpr, ox * scale * dpr, oy * scale * dpr];
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(...tf);
+      env.eq = EQ && !OFF.has("eq");
+      sc.draw(ctx, t, env, tf);
+      dirty = false;
+    }
+  } else if (last !== 0 && lastScreen !== screen) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
   lastScreen = screen; last = ms;
   costAcc += performance.now() - f0;
   rafId = requestAnimationFrame(frame);
