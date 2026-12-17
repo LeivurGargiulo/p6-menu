@@ -2,6 +2,14 @@
 "use strict";
 const C = window.P6_CONFIG;
 const P = C.palette;
+// Rendimiento (user.json → performance): tope de fps del lienzo y escala de resolución interna.
+const PERF = C.performance || {};
+// Efectos apagables para medir rendimiento: canvas, bob (letras), blur (fondo), shadow (sombras de texto), eq.
+const OFF = new Set((new URLSearchParams(location.search).get("off") || "").split(",").filter(Boolean));
+const OFF_KEYS = { 1: "canvas", 2: "bob", 3: "blur", 4: "shadow", 5: "eq" };
+const syncOff = () => { for (const k of Object.values(OFF_KEYS)) document.body.classList.toggle("off-" + k, OFF.has(k)); };
+const FPS = Math.max(10, Math.min(60, +PERF.fps || 30));
+const RS = Math.max(.4, Math.min(1, +PERF.renderScale || 1));
 const $ = s => document.querySelector(s);
 const stage = $("#stage"), cv = $("#fx"), ctx = cv.getContext("2d");
 const root = document.documentElement;
@@ -14,7 +22,7 @@ for (const [k, v] of Object.entries({yellow:P.yellow,orange:P.orange,amber:P.amb
 let scale = 1, dpr = 1, ox = 0, oy = 0;
 function fit() {
   scale = Math.min(innerWidth / 1920, innerHeight / 1080);
-  dpr = window.devicePixelRatio || 1;
+  dpr = (window.devicePixelRatio || 1) * RS;
   const W = innerWidth / scale, H = innerHeight / scale;
   ox = (W - 1920) / 2; oy = (H - 1080) / 2;
   stage.style.width = W + "px"; stage.style.height = H + "px";
@@ -275,6 +283,7 @@ const EQ = W_.equalizer !== false;
 const diag = {}; let diagEl = null;
 function diagSet(k, v) { diag[k] = v; if (diagEl) diagEl.textContent = Object.values(diag).join("\n"); }
 let drawn = 0, fpsMark = 0, fpsDrawn = 0, rafId = 0;
+window.__p6frames = () => drawn;   // gancho de solo lectura para pruebas (mide fps reales)
 
 // Pausa inteligente: Rust avisa ("pause-changed"); aquí se detiene el bucle de dibujo por completo.
 let pauseAt = 0, drawnAtPause = 0;
@@ -401,31 +410,41 @@ function drawWaves(t) {
 }
 
 let last = 0;
+let lastDraw = -1e9, lastBeat = "", costAcc = 0, lastPh = -1e9;
 function frame(ms) {
   if (paused) return;                       // pausa inteligente: el bucle se detiene del todo
+  if (ms - lastDraw < 1000 / FPS - 2) { rafId = requestAnimationFrame(frame); return; }   // tope de fps
+  lastDraw = ms;
   drawn++;
+  const f0 = performance.now();
   if (ms - fpsMark >= 1000) {
-    diagSet("fps", `fps: ${Math.round((drawn - fpsDrawn) * 1000 / (ms - fpsMark))}`);
+    const n = drawn - fpsDrawn;
+    diagSet("fps", `fps: ${Math.round(n * 1000 / (ms - fpsMark))} · JS por cuadro: ${(costAcc / Math.max(1, n)).toFixed(1)} ms`);
+    costAcc = 0;
     diagSet("audio", "audio: " + (performance.now() - audio.nativeAt < 1500 ? "real (Windows)" : "simulado"));
     fpsMark = ms; fpsDrawn = drawn;
   }
   const t = ms / 1000;
   pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
   pollAudio(t);
-  stage.style.setProperty("--beat", audio.bass.toFixed(3));
+  if (ms - lastPh > 80) { lastPh = ms; stage.style.setProperty("--ph", (t * 2 * Math.PI / 2.6).toFixed(2)); }   // fase del "respirar" de las letras (~12 Hz)
+  const bv = audio.bass.toFixed(2);          // solo se toca la variable CSS si cambia (evita recalcular estilos)
+  if (bv !== lastBeat) { lastBeat = bv; stage.style.setProperty("--beat", bv); }
   if (screen !== "hud") {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * scale * dpr, oy * scale * dpr);
-    if (screen === "menu") { drawRibbons(t); if (EQ) drawEq(); } else drawWaves(t);
+    if (!OFF.has("canvas")) { if (screen === "menu") { drawRibbons(t); if (EQ && !OFF.has("eq")) drawEq(); } else drawWaves(t); }
   } else if (last !== 0 && lastScreen !== "hud") { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
   lastScreen = screen; last = ms;
+  costAcc += performance.now() - f0;
   rafId = requestAnimationFrame(frame);
 }
 let lastScreen = "hud";
 
 // ------------------------------------------------------------ arranque
 buildMenu();
+syncOff();
 if (OVERLAY) {
   // El overlay siempre se muestra en el menú principal (no hay pantalla de "reposo").
   const reset = () => { busy = false; wipeEl.innerHTML = ""; setScreen("menu"); renderMenu(true); };
@@ -443,6 +462,12 @@ if (OVERLAY) {
   diagEl = document.createElement("pre");
   diagEl.style.cssText = "position:fixed;left:8px;top:8px;z-index:999;margin:0;padding:8px 12px;background:rgba(0,0,0,.78);color:#8f8;font:13px/1.4 monospace;white-space:pre-wrap;max-width:55vw;pointer-events:none";
   document.body.appendChild(diagEl); diagSet("fps", "fps: …");
+  diagSet("off", "efectos apagados: ninguno (teclas 1 lienzo · 2 letras · 3 desenfoque · 4 sombras · 5 ecualizador)");
+  addEventListener("keydown", e => {
+    const k = OFF_KEYS[e.key]; if (!k) return;
+    OFF.has(k) ? OFF.delete(k) : OFF.add(k); syncOff();
+    diagSet("off", "efectos apagados: " + ([...OFF].join(", ") || "ninguno") + " (teclas 1-5)");
+  });
   addEventListener("keydown", e => { if (e.key === "d" || e.key === "D") diagEl.style.display = diagEl.style.display === "none" ? "block" : "none"; });
   setScreen("menu"); renderMenu(true);
 } else setScreen("hud");

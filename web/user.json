@@ -327,5 +327,9 @@
     "weather": {
       "city": "Buenos Aires"
     }
+  },
+  "performance": {
+    "fps": 30,
+    "renderScale": 1
   }
 }
