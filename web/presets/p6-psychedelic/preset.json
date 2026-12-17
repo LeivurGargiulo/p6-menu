@@ -1,7 +1,6 @@
 {
   "id": "p6-psychedelic",
   "name": "Persona 6 — Psychedelic",
-  "renderer": "fan",
   "background": "",
   "palette": {
     "yellow": "#FCB515",
@@ -76,35 +75,294 @@
       },
       {
         "x": 1430,
-        "y": 330,
+        "y": 325,
         "r": -9,
         "w": 780
       },
       {
         "x": 1530,
-        "y": 500,
+        "y": 490,
         "r": -5,
         "w": 780
       },
       {
         "x": 1520,
-        "y": 670,
+        "y": 650,
         "r": 6,
         "w": 780
       },
       {
         "x": 1500,
-        "y": 820,
+        "y": 800,
         "r": 10,
         "w": 780
       },
       {
         "x": 1470,
-        "y": 965,
+        "y": 935,
         "r": 12,
         "w": 780
       }
     ]
   },
-  "titleMax": 118
+  "titleMax": 118,
+  "theme": {
+    "font": "\"Groovy\",system-ui,sans-serif",
+    "ink": "#FFFEFB",
+    "ink-sel": "#FF3D8B",
+    "dark": "#343C32",
+    "bg-base": "radial-gradient(ellipse 60% 40% at 50% 38%,rgba(255,200,120,.55),transparent 70%),linear-gradient(180deg,#3a2a6b 0%,#7b3d6a 32%,#c2552f 60%,#8a3a1d 100%)",
+    "tint": "linear-gradient(115deg,#FCB515 0%,#F6A425 45%,#CC7A10 100%)",
+    "tint-menu": ".86",
+    "tint-menu-bg": ".22",
+    "bg-blur": "7px",
+    "bg-blur-bg": "1.5px",
+    "bg-sat": "1.1",
+    "item-shadow": "4px 5px 0 rgba(60,30,0,.28)",
+    "item-sel-shadow": "5px 6px 0 rgba(52,60,50,.35)",
+    "desc-c": "#35BCCC",
+    "clock-c": "#343C32",
+    "clock-shadow": "8px 8px 0 rgba(255,254,251,.9)",
+    "date-c": "#FFFEFB",
+    "date-shadow": "5px 5px 0 #343C32",
+    "wx-c": "#FFFEFB",
+    "wx-shadow": "3px 3px 0 #343C32",
+    "title-c": "#F9D277",
+    "title-shadow": "6px 7px 0 #5C3A21",
+    "tab-bg": "#fff0c4",
+    "tab-bd": "#5C3A21",
+    "tab-c": "#5C3A21",
+    "row-c": "#FFF6DA",
+    "row-shadow": "3px 3px 0 rgba(92,58,33,.55)",
+    "row-sel-bg": "#FFF9E3",
+    "row-sel-bd": "#FCB515",
+    "row-sel-c": "#5C3A21",
+    "row-sel-shadow": "0 0 0 4px #fff,5px 6px 0 rgba(92,58,33,.45)",
+    "detail-shadow": "6px 7px 0 #5C3A21",
+    "detail-sub-c": "#F9D277",
+    "key-c": "#343C32",
+    "toast-c": "#343C32",
+    "toast-bd": "#FF3D8B",
+    "wipe-line": "#FCB515"
+  },
+  "wipe": {
+    "colors": [
+      "yellow",
+      "turquoise",
+      "pink",
+      "blue",
+      "yellow"
+    ]
+  },
+  "scene": {
+    "menu": [
+      {
+        "type": "ribbons",
+        "items": [
+          {
+            "pts": [
+              [
+                -200,
+                470
+              ],
+              [
+                120,
+                360
+              ],
+              [
+                400,
+                130
+              ],
+              [
+                760,
+                30
+              ],
+              [
+                1020,
+                120
+              ],
+              [
+                1300,
+                60
+              ],
+              [
+                1560,
+                -60
+              ]
+            ],
+            "cols": [
+              "yellow",
+              "pink",
+              "turquoise"
+            ],
+            "dy": [
+              0,
+              56,
+              112
+            ],
+            "w": 58
+          },
+          {
+            "pts": [
+              [
+                -200,
+                780
+              ],
+              [
+                60,
+                600
+              ],
+              [
+                -60,
+                430
+              ]
+            ],
+            "cols": [
+              "turquoise",
+              "pink",
+              "yellow"
+            ],
+            "dy": [
+              0,
+              48,
+              96
+            ],
+            "w": 48
+          },
+          {
+            "pts": [
+              [
+                -200,
+                880
+              ],
+              [
+                220,
+                990
+              ],
+              [
+                560,
+                900
+              ],
+              [
+                880,
+                1000
+              ],
+              [
+                1240,
+                1130
+              ]
+            ],
+            "cols": [
+              "blue"
+            ],
+            "dy": [
+              0
+            ],
+            "w": 110
+          },
+          {
+            "pts": [
+              [
+                -200,
+                1010
+              ],
+              [
+                300,
+                1080
+              ],
+              [
+                700,
+                1020
+              ],
+              [
+                1100,
+                1140
+              ]
+            ],
+            "cols": [
+              "blueDeep"
+            ],
+            "dy": [
+              0
+            ],
+            "w": 70
+          }
+        ]
+      },
+      {
+        "type": "eq",
+        "color": "rgba(255,254,251,.42)",
+        "height": 150
+      }
+    ],
+    "list": [
+      {
+        "type": "waves",
+        "base": "blue",
+        "center": [
+          -260,
+          1330
+        ],
+        "lineColor": "yellow",
+        "lines": [
+          620,
+          790
+        ],
+        "rings": [
+          [
+            "blueDeep",
+            2260
+          ],
+          [
+            "rose",
+            1960
+          ],
+          [
+            "brown",
+            1905
+          ],
+          [
+            "yellow",
+            1860
+          ],
+          [
+            "rose",
+            1790
+          ],
+          [
+            "brown",
+            1745
+          ],
+          [
+            "orange",
+            1690
+          ],
+          [
+            "yellow",
+            1420
+          ],
+          [
+            "rose",
+            1380
+          ],
+          [
+            "orange",
+            1330
+          ],
+          [
+            "yellow",
+            1050
+          ],
+          [
+            "amber",
+            1020
+          ],
+          [
+            "orange",
+            985
+          ]
+        ]
+      }
+    ]
+  }
 }

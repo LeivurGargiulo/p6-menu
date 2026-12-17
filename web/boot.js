@@ -22,7 +22,7 @@
     if (!SAFE.test(id || "")) throw new Error(`id de preset no válido: «${id}»`);
     const base = `presets/${id}/`;
     const preset = await getJSON(base + "preset.json");
-    if (!SAFE.test(preset.renderer || "")) throw new Error(`renderer no válido: «${preset.renderer}»`);
+    // (el motor es único: engine/core.js + engine/layers.js; cada preset solo aporta datos y estilo)
 
     // Un fondo elegido por el usuario es una ruta de disco (C:\...): se sirve con el protocolo de assets.
     if (T && T.core && /^[a-zA-Z]:[\\/]/.test(user.background || "")) user.background = T.core.convertFileSrc(user.background);
@@ -30,16 +30,11 @@
     // El usuario manda sobre el preset (p. ej. su propia paleta o fondo); las entradas son siempre del usuario.
     window.P6_CONFIG = { ...user, background: bg, palette: { ...preset.palette, ...user.palette }, slots: preset.slots, preset };
 
-    await new Promise(res => {
-      const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = base + "style.css"; l.onload = l.onerror = res;
-      document.head.appendChild(l);
-    });
-    await new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = `renderers/${preset.renderer}.js`; s.onload = res; s.onerror = () => rej(new Error(`no se pudo cargar renderers/${preset.renderer}.js`));
-      document.body.appendChild(s);
-    });
+    const load = (tag, attrs) => new Promise((res, rej) => { const n = document.createElement(tag); Object.assign(n, attrs); n.onload = res; n.onerror = () => rej(new Error("no se pudo cargar " + (attrs.href || attrs.src))); (tag === "link" ? document.head : document.body).appendChild(n); });
+    await load("link", { rel: "stylesheet", href: "engine/base.css" });
+    await load("link", { rel: "stylesheet", href: base + "style.css" }).catch(() => {});   // el CSS del preset es opcional
+    await load("script", { src: "engine/layers.js" });
+    await load("script", { src: "engine/core.js" });
   } catch (e) {
     document.body.style.cssText = "background:#200;color:#fcc;font:16px monospace;padding:24px;white-space:pre-wrap";
     document.body.textContent = "P6 Menu: no se pudo iniciar\n\n" + e.message +
