@@ -1,0 +1,399 @@
+{
+  "id": "katana-neon",
+  "name": "Ciudad neón",
+  "description": "Ciudad pixelada de noche con luces de neón",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "100 900",
+    "style": "normal"
+  },
+  "palette": {
+    "night": "#0c0620",
+    "dusk": "#2a0e50",
+    "magenta": "#ff2e97",
+    "cyan": "#19e6ff",
+    "violet": "#7a3cff",
+    "white": "#f4e9ff",
+    "black": "#030108"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#f4e9ff",
+    "ink-sel": "#19e6ff",
+    "dark": "#0c0620",
+    "bg-base": "#0c0620",
+    "item-case": "uppercase",
+    "item-shadow": "3px 3px 0 #030108, 0 0 7px rgba(255,46,151,.55)",
+    "item-sel-shadow": "3px 3px 0 #030108, 0 0 9px rgba(25,230,255,.8)",
+    "desc-c": "#ff2e97",
+    "clock-c": "#f4e9ff",
+    "clock-shadow": "5px 5px 0 #ff2e97",
+    "date-c": "#19e6ff",
+    "date-shadow": "3px 3px 0 #030108",
+    "wx-c": "#19e6ff",
+    "wx-shadow": "2px 2px 0 #030108",
+    "clock-rot": "-2deg",
+    "clock-size": "200px",
+    "title-c": "#f4e9ff",
+    "title-shadow": "4px 4px 0 #ff2e97",
+    "title-size": "104px",
+    "title-rot": "-2deg",
+    "tab-bg": "#030108",
+    "tab-bd": "#19e6ff",
+    "tab-c": "#f4e9ff",
+    "tab-radius": "6px",
+    "tab-rot": "-1deg",
+    "row-c": "#f4e9ff",
+    "row-shadow": "2px 2px 0 #030108",
+    "row-radius": "4px",
+    "row-size": "36px",
+    "row-sel-bg": "#030108",
+    "row-sel-bd": "#19e6ff",
+    "row-sel-c": "#19e6ff",
+    "row-sel-shadow": "0 0 11px rgba(25,230,255,.6)",
+    "detail-shadow": "4px 4px 0 #ff2e97",
+    "detail-sub-c": "#19e6ff",
+    "detail-rot": "-3deg",
+    "big-bd": "#19e6ff",
+    "key-c": "#0c0620",
+    "toast-bg": "#030108",
+    "toast-c": "#f4e9ff",
+    "toast-bd": "#ff2e97",
+    "wipe-line": "#19e6ff",
+    "bob-rot": "-1deg"
+  },
+  "background": "",
+  "wipe": {
+    "colors": [
+      "magenta",
+      "violet",
+      "cyan",
+      "night",
+      "magenta"
+    ]
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 980,
+        "y": 200,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1080,
+        "y": 340,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1180,
+        "y": 480,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1280,
+        "y": 620,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1380,
+        "y": 760,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1470,
+        "y": 900,
+        "r": 0,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 100,
+  "sceneFps": 20,
+  "bob": false,
+  "beat": true,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "night"
+          ],
+          [
+            0.55,
+            "dusk"
+          ],
+          [
+            1,
+            "#4a1470"
+          ]
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 90,
+        "colors": [
+          "white",
+          "cyan"
+        ],
+        "size": [
+          1,
+          2.4
+        ],
+        "twinkle": 2.4,
+        "vy": 0,
+        "alpha": 0.9
+      },
+      {
+        "type": "circles",
+        "items": [
+          {
+            "x": 1500,
+            "y": 250,
+            "r": 220,
+            "color": "magenta",
+            "alpha": 0.14
+          },
+          {
+            "x": 1500,
+            "y": 250,
+            "r": 140,
+            "color": "magenta",
+            "alpha": 0.95
+          }
+        ]
+      },
+      {
+        "type": "silhouette",
+        "kind": "city",
+        "color": "violet",
+        "alpha": 0.5,
+        "base": 1000,
+        "height": 430,
+        "seed": 4
+      },
+      {
+        "type": "bands",
+        "angle": 0,
+        "items": [
+          {
+            "color": "cyan",
+            "at": 0.74,
+            "size": 4,
+            "alpha": 0.7
+          },
+          {
+            "color": "magenta",
+            "at": 0.765,
+            "size": 2,
+            "alpha": 0.7
+          }
+        ]
+      },
+      {
+        "type": "silhouette",
+        "kind": "city",
+        "color": "black",
+        "alpha": 0.96,
+        "base": 1100,
+        "height": 300,
+        "seed": 7
+      },
+      {
+        "type": "eq",
+        "color": "rgba(25,230,255,.45)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "scanlines",
+        "gap": 4,
+        "alpha": 0.1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.5
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "night"
+          ],
+          [
+            0.55,
+            "dusk"
+          ],
+          [
+            1,
+            "#4a1470"
+          ]
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 90,
+        "colors": [
+          "white",
+          "cyan"
+        ],
+        "size": [
+          1,
+          2.4
+        ],
+        "twinkle": 2.4,
+        "vy": 0,
+        "alpha": 0.9
+      },
+      {
+        "type": "circles",
+        "items": [
+          {
+            "x": 1500,
+            "y": 250,
+            "r": 220,
+            "color": "magenta",
+            "alpha": 0.14
+          },
+          {
+            "x": 1500,
+            "y": 250,
+            "r": 140,
+            "color": "magenta",
+            "alpha": 0.95
+          }
+        ]
+      },
+      {
+        "type": "silhouette",
+        "kind": "city",
+        "color": "violet",
+        "alpha": 0.5,
+        "base": 1000,
+        "height": 430,
+        "seed": 4
+      },
+      {
+        "type": "bands",
+        "angle": 0,
+        "items": [
+          {
+            "color": "cyan",
+            "at": 0.74,
+            "size": 4,
+            "alpha": 0.7
+          },
+          {
+            "color": "magenta",
+            "at": 0.765,
+            "size": 2,
+            "alpha": 0.7
+          }
+        ]
+      },
+      {
+        "type": "silhouette",
+        "kind": "city",
+        "color": "black",
+        "alpha": 0.96,
+        "base": 1100,
+        "height": 300,
+        "seed": 7
+      },
+      {
+        "type": "scanlines",
+        "gap": 4,
+        "alpha": 0.1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.5
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.3)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 720,
+    "dx": 240,
+    "pow": 1.1,
+    "y0": 300,
+    "dy": 78,
+    "r0": -1,
+    "dr": 2
+  }
+}
