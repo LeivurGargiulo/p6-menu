@@ -1,0 +1,10 @@
+{
+  "bg": { "type": "shader", "id": "aurora", "speed": 1, "scale": 0.6, "fps": 30 },
+  "widgets": [
+    { "id": "w-reloj", "type": "clock", "x": 80, "y": 70, "w": 460, "h": 220, "props": {} },
+    { "id": "w-clima", "type": "weather", "x": 80, "y": 310, "w": 380, "h": 200, "props": {} },
+    { "id": "w-apps", "type": "launcher", "x": 80, "y": 540, "w": 520, "h": 230, "props": {} },
+    { "id": "w-musica", "type": "music", "x": 1380, "y": 70, "w": 460, "h": 230, "props": {} },
+    { "id": "w-sistema", "type": "system", "x": 1460, "y": 320, "w": 380, "h": 250, "props": {} }
+  ]
+}

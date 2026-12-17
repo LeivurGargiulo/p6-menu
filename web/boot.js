@@ -12,6 +12,17 @@
     // En la app, la configuración del usuario vive en %APPDATA% (la edita la ventana de preferencias);
     // si aún no existe, o está dañada, se usa la de fábrica incluida en la app.
     const T = window.__TAURI__;
+    const qs = new URLSearchParams(location.search);
+    // Modo Escritorio (fondo animado + widgets): otro motor, mismo ejecutable. El modo lo guarda Rust en desktop.json.
+    let desk = {};
+    if (T && T.core) { try { desk = JSON.parse(await T.core.invoke("get_desktop_config")); } catch (e) { console.warn("desktop.json ilegible:", e); } }
+    if ((qs.get("mode") || desk.mode) === "desktop") {
+      window.P6_DESK = desk;
+      document.body.replaceChildren();
+      for (const css of ["desktop/desktop.css"]) await new Promise((res, rej) => { const l = Object.assign(document.createElement("link"), { rel: "stylesheet", href: css }); l.onload = res; l.onerror = rej; document.head.appendChild(l); });
+      for (const js of ["bus", "shaders", "bg", "widgets", "edit", "desktop"]) await new Promise((res, rej) => { const s = Object.assign(document.createElement("script"), { src: `desktop/${js}.js` }); s.onload = res; s.onerror = () => rej(new Error("no se pudo cargar desktop/" + js + ".js")); document.body.appendChild(s); });
+      return;
+    }
     let user = null;
     if (T && T.core && !new URLSearchParams(location.search).has("factory")) {
       try { const txt = await T.core.invoke("get_user_config"); if (txt) user = JSON.parse(txt); }
