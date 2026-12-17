@@ -1,0 +1,362 @@
+{
+  "id": "aoe-autumn",
+  "name": "Bosque de otoño",
+  "description": "Aldea entre árboles de otoño, hojas cayendo",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "100 900",
+    "style": "normal"
+  },
+  "palette": {
+    "cream": "#f6e6bf",
+    "gold": "#e9b44c",
+    "orange": "#d9702a",
+    "red": "#a63a1e",
+    "moss": "#55702a",
+    "bark": "#2a1a0e",
+    "parch": "#f0dcae"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#f6e6bf",
+    "ink-sel": "#e9b44c",
+    "dark": "#2a1a0e",
+    "bg-base": "#7a4a22",
+    "item-shadow": "3px 4px 0 #2a1a0e",
+    "item-sel-shadow": "4px 5px 0 #2a1a0e",
+    "desc-c": "#f6e6bf",
+    "clock-c": "#f6e6bf",
+    "clock-shadow": "6px 6px 0 #2a1a0e",
+    "date-c": "#f6e6bf",
+    "date-shadow": "4px 4px 0 #2a1a0e",
+    "wx-c": "#f6e6bf",
+    "wx-shadow": "3px 3px 0 #2a1a0e",
+    "clock-rot": "-2deg",
+    "title-c": "#f6e6bf",
+    "title-shadow": "5px 5px 0 #2a1a0e",
+    "title-rot": "-2deg",
+    "tab-bg": "#f0dcae",
+    "tab-bd": "#2a1a0e",
+    "tab-c": "#2a1a0e",
+    "tab-radius": "14px",
+    "tab-rot": "-1deg",
+    "row-c": "#f6e6bf",
+    "row-shadow": "3px 3px 0 #2a1a0e",
+    "row-radius": "12px",
+    "row-sel-bg": "#f0dcae",
+    "row-sel-bd": "#e9b44c",
+    "row-sel-c": "#2a1a0e",
+    "row-sel-shadow": "4px 5px 0 #2a1a0e",
+    "detail-shadow": "5px 5px 0 #2a1a0e",
+    "detail-sub-c": "#f6e6bf",
+    "key-bg": "#f0dcae",
+    "key-c": "#2a1a0e",
+    "toast-bg": "#f0dcae",
+    "toast-c": "#2a1a0e",
+    "toast-bd": "#a63a1e",
+    "wipe-line": "#e9b44c",
+    "bob-rot": "-1deg"
+  },
+  "background": "",
+  "wipe": {
+    "colors": [
+      "gold",
+      "orange",
+      "red",
+      "moss",
+      "gold"
+    ]
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1500,
+        "y": 190,
+        "r": -2,
+        "w": 760
+      },
+      {
+        "x": 1520,
+        "y": 340,
+        "r": 1,
+        "w": 760
+      },
+      {
+        "x": 1500,
+        "y": 490,
+        "r": -1,
+        "w": 760
+      },
+      {
+        "x": 1520,
+        "y": 640,
+        "r": 2,
+        "w": 760
+      },
+      {
+        "x": 1500,
+        "y": 790,
+        "r": -2,
+        "w": 760
+      },
+      {
+        "x": 1520,
+        "y": 940,
+        "r": 1,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 112,
+  "sceneFps": 15,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "#f7d9a0"
+          ],
+          [
+            0.5,
+            "#e9a95a"
+          ],
+          [
+            1,
+            "#7a4a22"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          200,
+          -100
+        ],
+        "angle": 60,
+        "spread": 40,
+        "count": 6,
+        "color": "cream",
+        "alpha": 0.16,
+        "sway": 2,
+        "width": 4
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "#8a5a2a",
+        "alpha": 0.6,
+        "base": 1000,
+        "height": 420,
+        "seed": 2
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "moss",
+        "alpha": 0.9,
+        "base": 1110,
+        "height": 360,
+        "seed": 9
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "bark",
+        "alpha": 0.95,
+        "base": 1130,
+        "height": 260,
+        "seed": 4
+      },
+      {
+        "type": "particles",
+        "count": 45,
+        "colors": [
+          "orange",
+          "red",
+          "gold"
+        ],
+        "size": [
+          4,
+          9
+        ],
+        "shape": "diamond",
+        "vx": 28,
+        "vy": 38,
+        "sway": 40,
+        "alpha": 0.9
+      },
+      {
+        "type": "eq",
+        "color": "rgba(42,26,14,.28)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "vignette",
+        "strength": 0.35
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "#f7d9a0"
+          ],
+          [
+            0.5,
+            "#e9a95a"
+          ],
+          [
+            1,
+            "#7a4a22"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          200,
+          -100
+        ],
+        "angle": 60,
+        "spread": 40,
+        "count": 6,
+        "color": "cream",
+        "alpha": 0.16,
+        "sway": 2,
+        "width": 4
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "#8a5a2a",
+        "alpha": 0.6,
+        "base": 1000,
+        "height": 420,
+        "seed": 2
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "moss",
+        "alpha": 0.9,
+        "base": 1110,
+        "height": 360,
+        "seed": 9
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "bark",
+        "alpha": 0.95,
+        "base": 1130,
+        "height": 260,
+        "seed": 4
+      },
+      {
+        "type": "particles",
+        "count": 45,
+        "colors": [
+          "orange",
+          "red",
+          "gold"
+        ],
+        "size": [
+          4,
+          9
+        ],
+        "shape": "diamond",
+        "vx": 28,
+        "vy": 38,
+        "sway": 40,
+        "alpha": 0.9
+      },
+      {
+        "type": "vignette",
+        "strength": 0.35
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.3)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 160,
+    "pow": 1.2,
+    "y0": 290,
+    "dy": 78,
+    "r0": -1,
+    "dr": 2
+  }
+}
