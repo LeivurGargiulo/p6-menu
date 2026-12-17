@@ -121,7 +121,9 @@ setInterval(tickClock, 1000); tickClock();
 // Slots (coordenadas 1920x1080): centro x, y, rotación, ancho objetivo
 const SLOTS = C.slots;
 const NSLOT = Math.min(entries.length, SLOTS.length);
-const slotOf = i => NSLOT >= SLOTS.length ? i : Math.round(i * (SLOTS.length - 1) / Math.max(1, NSLOT - 1));   // posiciones/inclinación: vienen del preset (preset.json → slots)
+const LAYOUT = (C.preset && C.preset.layouts && C.preset.layouts[NSLOT]) || null;   // huecos elegidos por el preset para N entradas
+const slotIdx = i => LAYOUT ? LAYOUT[i] : NSLOT >= SLOTS.length ? i : Math.round(i * (SLOTS.length - 1) / Math.max(1, NSLOT - 1));   // posiciones/inclinación: vienen del preset (preset.json → slots)
+const slotAt = i => { const v = slotIdx(i); return typeof v === "object" ? v : SLOTS[v]; };
 const itemsEl = $("#items"); const itemEls = [];
 function buildMenu() {
   itemsEl.innerHTML = ""; itemEls.length = 0;
@@ -129,7 +131,7 @@ function buildMenu() {
     const el = document.createElement("div"); el.className = "item";
     [...e.label].forEach((ch, j) => { const s = document.createElement("span"); s.className = "L"; s.style.setProperty("--i", i * 3 + j); s.textContent = ch; el.appendChild(s); });
     const d = document.createElement("span"); d.className = "d"; d.textContent = e.desc || ""; el.appendChild(d);
-    const S = SLOTS[slotOf(i)];
+    const S = slotAt(i);
     el.style.fontSize = "100px"; el.style.setProperty("--x", S.x + "px"); el.style.setProperty("--y", S.y + "px"); el.style.setProperty("--r", S.r + "deg"); el.style.setProperty("--k", i);
     el.addEventListener("mousemove", () => { if (screen === "menu" && sel !== i) { sel = i; renderMenu(); sMove(); } });
     el.addEventListener("click", () => { if (screen === "menu") { sel = i; openList(); } });
