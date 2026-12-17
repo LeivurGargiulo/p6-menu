@@ -1,3 +1,58 @@
 [
-  { "id": "p6-psychedelic", "name": "P6 Psicodélico" }
+  {
+    "id": "p6-psychedelic",
+    "name": "P6 Psicodélico"
+  },
+  {
+    "id": "p3-reload",
+    "name": "P3 Reload"
+  },
+  {
+    "id": "p4-revival",
+    "name": "P4 Revival"
+  },
+  {
+    "id": "p3-falling-down",
+    "name": "P3 Falling Down"
+  },
+  {
+    "id": "aoe-autumn",
+    "name": "Bosque de otoño"
+  },
+  {
+    "id": "blockcraft-meadow",
+    "name": "Pradera de bloques"
+  },
+  {
+    "id": "nier-fortress",
+    "name": "Fortaleza dorada"
+  },
+  {
+    "id": "combine-march",
+    "name": "Puente frío"
+  },
+  {
+    "id": "katana-neon",
+    "name": "Ciudad neón"
+  },
+  {
+    "id": "xen-crystal",
+    "name": "Cristales"
+  },
+  {
+    "id": "milk-outside",
+    "name": "Rojo y negro"
+  },
+  {
+    "id": "yorha",
+    "name": "Androide"
+  },
+  {
+    "id": "lumiere-docks",
+    "name": "Muelle nocturno"
+  },
+  {
+    "id": "ori-spirit",
+    "name": "Espíritu del bosque"
+  }
 ]

@@ -38,6 +38,16 @@ La app de escritorio (Tauri) no tiene ese límite: `npx tauri dev`.
   Persona es marca de Atlus. Proyecto sin fines de lucro, uso personal.
 - Fuente: **Bagel Fat One** (SIL OFL 1.1) — ver `fonts/OFL.txt`.
 
+## Presets y motor universal
+Un preset es una carpeta en `web/presets/<id>/` con `preset.json` (paleta, `theme`, `scene`, huecos del menú), una fuente
+propia `fonts/font.ttf` (+ `OFL.txt`) y un `style.css` opcional. El motor (`web/engine/`) es único:
+`base.css` (estructura con variables de tema), `layers.js` (capas: fill, gradient, ribbons, waves, bands, rays, particles,
+stripes, circles, polygons, silhouette, grid, scanlines, vignette, grain, text, eq) y `core.js`.
+Opciones de rendimiento por preset: `sceneFps` (fps del fondo), `bob:false` (letras quietas), `beat:false` (el texto no late con la música),
+`wipe.type:"fade"`. Las capas estáticas se dibujan una vez; una escena sin movimiento no cuesta nada por cuadro.
+Los 13 presets nuevos son diseños originales *inspirados* en la paleta y el ambiente de los vídeos de referencia (no se incluye ningún asset ni música de los juegos).
+Probar uno en el navegador: `npm run web` y abrir `index.html?preset=<id>&screen=menu`.
+
 ## Hoja de ruta
 Decisión (dic 2026): **app superpuesta**, no reemplazo del shell. Debe respetar la barra de tareas, abrir en el monitor derecho
 (ocupando el área de trabajo, sin taparla) y desinstalarse como cualquier programa. Reemplazar el shell queda como opción futura.
