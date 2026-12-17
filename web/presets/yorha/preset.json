@@ -1,0 +1,404 @@
+{
+  "id": "yorha",
+  "name": "Androide",
+  "description": "Paneles grises estilo interfaz de androide",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "100 900",
+    "style": "normal"
+  },
+  "palette": {
+    "dark": "#1d1d1c",
+    "grey": "#3a3a37",
+    "mid": "#77756e",
+    "panel": "#c8c4b8",
+    "ink": "#e8e4d8",
+    "accent": "#d0452d"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#e8e4d8",
+    "ink-sel": "#1d1d1c",
+    "dark": "#1d1d1c",
+    "bg-base": "#1d1d1c",
+    "item-case": "uppercase",
+    "item-spacing": ".12em",
+    "item-shadow": "none",
+    "item-sel-shadow": "none",
+    "desc-c": "#d0452d",
+    "clock-c": "#e8e4d8",
+    "clock-shadow": "none",
+    "clock-size": "200px",
+    "date-c": "#c8c4b8",
+    "date-shadow": "none",
+    "wx-c": "#c8c4b8",
+    "wx-shadow": "none",
+    "clock-rot": "0deg",
+    "title-c": "#e8e4d8",
+    "title-shadow": "none",
+    "title-size": "80px",
+    "title-rot": "0deg",
+    "tab-bg": "#c8c4b8",
+    "tab-bd": "#c8c4b8",
+    "tab-c": "#1d1d1c",
+    "tab-radius": "0px",
+    "tab-rot": "0deg",
+    "row-c": "#e8e4d8",
+    "row-shadow": "none",
+    "row-radius": "0px",
+    "row-size": "34px",
+    "row-sel-bg": "#c8c4b8",
+    "row-sel-bd": "#d0452d",
+    "row-sel-c": "#1d1d1c",
+    "row-sel-shadow": "none",
+    "ic-radius": "0px",
+    "big-radius": "0px",
+    "big-bd": "#c8c4b8",
+    "detail-shadow": "none",
+    "detail-sub-c": "#c8c4b8",
+    "detail-rot": "0deg",
+    "key-bg": "#c8c4b8",
+    "key-c": "#1d1d1c",
+    "key-shadow": "none",
+    "toast-bg": "#c8c4b8",
+    "toast-c": "#1d1d1c",
+    "toast-bd": "#d0452d",
+    "wipe-line": "#d0452d",
+    "bob-rot": "0deg"
+  },
+  "background": "",
+  "wipe": {
+    "type": "fade",
+    "color": "dark"
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1570,
+        "y": 210,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1570,
+        "y": 330,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1570,
+        "y": 450,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1570,
+        "y": 570,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1570,
+        "y": 690,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1570,
+        "y": 810,
+        "r": 0,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 80,
+  "sceneFps": 20,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "#2a2a28"
+          ],
+          [
+            1,
+            "#141414"
+          ]
+        ]
+      },
+      {
+        "type": "grid",
+        "size": 80,
+        "color": "ink",
+        "alpha": 0.07,
+        "line": 1
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                60,
+                120
+              ],
+              [
+                560,
+                120
+              ],
+              [
+                560,
+                640
+              ],
+              [
+                60,
+                640
+              ]
+            ],
+            "color": "ink",
+            "alpha": 0.06
+          },
+          {
+            "pts": [
+              [
+                1280,
+                60
+              ],
+              [
+                1860,
+                60
+              ],
+              [
+                1860,
+                1020
+              ],
+              [
+                1280,
+                1020
+              ]
+            ],
+            "color": "ink",
+            "alpha": 0.06
+          }
+        ]
+      },
+      {
+        "type": "stripes",
+        "angle": 0,
+        "gap": 14,
+        "width": 1,
+        "color": "ink",
+        "alpha": 0.05
+      },
+      {
+        "type": "particles",
+        "count": 40,
+        "colors": [
+          "ink"
+        ],
+        "size": [
+          0.8,
+          2
+        ],
+        "vy": 6,
+        "alpha": 0.45
+      },
+      {
+        "type": "eq",
+        "color": "rgba(200,196,184,.3)",
+        "alpha": 1,
+        "height": 130,
+        "square": true
+      },
+      {
+        "type": "scanlines",
+        "gap": 4,
+        "alpha": 0.08
+      },
+      {
+        "type": "vignette",
+        "strength": 0.4
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "#2a2a28"
+          ],
+          [
+            1,
+            "#141414"
+          ]
+        ]
+      },
+      {
+        "type": "grid",
+        "size": 80,
+        "color": "ink",
+        "alpha": 0.07,
+        "line": 1
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                60,
+                120
+              ],
+              [
+                560,
+                120
+              ],
+              [
+                560,
+                640
+              ],
+              [
+                60,
+                640
+              ]
+            ],
+            "color": "ink",
+            "alpha": 0.06
+          },
+          {
+            "pts": [
+              [
+                1280,
+                60
+              ],
+              [
+                1860,
+                60
+              ],
+              [
+                1860,
+                1020
+              ],
+              [
+                1280,
+                1020
+              ]
+            ],
+            "color": "ink",
+            "alpha": 0.06
+          }
+        ]
+      },
+      {
+        "type": "stripes",
+        "angle": 0,
+        "gap": 14,
+        "width": 1,
+        "color": "ink",
+        "alpha": 0.05
+      },
+      {
+        "type": "particles",
+        "count": 40,
+        "colors": [
+          "ink"
+        ],
+        "size": [
+          0.8,
+          2
+        ],
+        "vy": 6,
+        "alpha": 0.45
+      },
+      {
+        "type": "scanlines",
+        "gap": 4,
+        "alpha": 0.08
+      },
+      {
+        "type": "vignette",
+        "strength": 0.4
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.2)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 0,
+    "pow": 1,
+    "y0": 290,
+    "dy": 74,
+    "r0": 0,
+    "dr": 0
+  }
+}
