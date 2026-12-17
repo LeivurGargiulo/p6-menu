@@ -41,6 +41,15 @@ window.P6Layers = (() => {
     return g;
   }
 
+  // sprite de brillo (círculo con degradado radial) por color; se dibuja con drawImage (barato)
+  const glows = {};
+  function glow(c) {
+    if (glows[c]) return glows[c];
+    const s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, c); r.addColorStop(.25, c); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.globalAlpha = 1; g.fillRect(0, 0, 64, 64);
+    return glows[c] = s;
+  }
+
   // ---- tipos de capa. Cada uno recibe (spec, env) y devuelve { dynamic, draw(ctx, t, env) }
   const TYPES = {
     // Color liso.
@@ -141,6 +150,8 @@ window.P6Layers = (() => {
             ctx.globalAlpha = num(spec.alpha, 1) * p.a * (tw ? .55 + .45 * Math.sin(t * tw * p.k + p.p) : 1);
             ctx.fillStyle = col(env, p.c);
             if (spec.shape === "line") { ctx.fillRect(x, y, p.s * .25, p.s * 3); }
+            else if (spec.shape === "square") { ctx.fillRect(x, y, p.s, p.s); }
+            else if (spec.shape === "glow") { const sp = glow(col(env, p.c)), d = p.s * 6; ctx.drawImage(sp, x - d / 2, y - d / 2, d, d); }
             else if (spec.shape === "diamond") { ctx.beginPath(); ctx.moveTo(x, y - p.s); ctx.lineTo(x + p.s, y); ctx.lineTo(x, y + p.s); ctx.lineTo(x - p.s, y); ctx.fill(); }
             else { ctx.beginPath(); ctx.arc(x, y, p.s, 0, 6.2832); ctx.fill(); }
           }
@@ -148,6 +159,30 @@ window.P6Layers = (() => {
         }
       };
     },
+
+    // Siluetas procedurales a lo ancho de la ventana: kind "city" | "hills" | "pines"; base (y del suelo), height (px máx), color, alpha, seed
+    silhouette: spec => ({
+      dynamic: false,
+      draw(ctx, t, env) {
+        const [x, , w] = rect(env), R = rng(spec.seed || 5), base = num(spec.base, 1080 + env.oy), H = num(spec.height, 300);
+        ctx.globalAlpha = num(spec.alpha, 1); ctx.fillStyle = col(env, spec.color || "#000");
+        if (spec.kind === "city") {
+          for (let bx = x; bx < x + w; ) { const bw = 40 + R() * 90, bh = H * (.25 + R() * .75); ctx.fillRect(bx, base - bh, bw + 1, bh + 400); bx += bw * (.7 + R() * .5); }
+        } else if (spec.kind === "pines") {
+          for (let px = x - 40; px < x + w + 40; px += 26 + R() * 44) {
+            const ph = H * (.35 + R() * .65), pw = ph * (.28 + R() * .1);
+            ctx.beginPath(); ctx.moveTo(px, base - ph); ctx.lineTo(px + pw, base); ctx.lineTo(px - pw, base); ctx.closePath(); ctx.fill();
+          }
+          ctx.fillRect(x, base - 6, w, 400);
+        } else {                                          // colinas suaves
+          const a = R() * 6, b = R() * 6;
+          ctx.beginPath(); ctx.moveTo(x, base + 400);
+          for (let px = x; px <= x + w + 20; px += 20) ctx.lineTo(px, base - H * (.55 + .3 * Math.sin(px * .0032 + a) + .15 * Math.sin(px * .0091 + b)));
+          ctx.lineTo(x + w + 20, base + 400); ctx.closePath(); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }),
 
     // Rayas repetidas: angle, gap, width, color, alpha
     stripes: spec => ({
