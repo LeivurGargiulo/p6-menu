@@ -1,0 +1,412 @@
+{
+  "id": "combine-march",
+  "name": "Puente frío",
+  "description": "Puente entre pinos bajo un cielo gris azulado",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "600",
+    "style": "normal"
+  },
+  "palette": {
+    "mist": "#c6d0d8",
+    "steel": "#8798a6",
+    "slate": "#4a5b69",
+    "deep": "#1a2229",
+    "orange": "#ff7a1a",
+    "white": "#eef3f6"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#eef3f6",
+    "ink-sel": "#ff7a1a",
+    "dark": "#1a2229",
+    "bg-base": "#1a2229",
+    "item-case": "uppercase",
+    "item-spacing": ".06em",
+    "item-shadow": "3px 3px 0 rgba(10,16,20,.6)",
+    "item-sel-shadow": "4px 4px 0 rgba(10,16,20,.7)",
+    "desc-c": "#ff7a1a",
+    "clock-c": "#eef3f6",
+    "clock-shadow": "5px 5px 0 rgba(10,16,20,.55)",
+    "date-c": "#eef3f6",
+    "date-shadow": "3px 3px 0 rgba(10,16,20,.55)",
+    "wx-c": "#eef3f6",
+    "wx-shadow": "2px 2px 0 rgba(10,16,20,.6)",
+    "clock-rot": "0deg",
+    "title-c": "#eef3f6",
+    "title-shadow": "4px 4px 0 rgba(10,16,20,.6)",
+    "title-rot": "0deg",
+    "tab-bg": "rgba(26,34,41,.85)",
+    "tab-bd": "#ff7a1a",
+    "tab-c": "#eef3f6",
+    "tab-radius": "0px",
+    "tab-rot": "0deg",
+    "row-c": "#eef3f6",
+    "row-shadow": "2px 2px 0 rgba(10,16,20,.6)",
+    "row-radius": "0px",
+    "row-sel-bg": "#eef3f6",
+    "row-sel-bd": "#ff7a1a",
+    "row-sel-c": "#1a2229",
+    "row-sel-shadow": "5px 5px 0 rgba(10,16,20,.5)",
+    "ic-radius": "0px",
+    "big-radius": "0px",
+    "detail-shadow": "4px 4px 0 rgba(10,16,20,.6)",
+    "detail-sub-c": "#ff7a1a",
+    "detail-rot": "0deg",
+    "key-c": "#1a2229",
+    "toast-c": "#1a2229",
+    "toast-bd": "#ff7a1a",
+    "wipe-line": "#ff7a1a",
+    "bob-rot": "0deg"
+  },
+  "background": "",
+  "wipe": {
+    "colors": [
+      "steel",
+      "slate",
+      "orange",
+      "deep",
+      "steel"
+    ]
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1560,
+        "y": 190,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 330,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 470,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 610,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 750,
+        "r": 0,
+        "w": 760
+      },
+      {
+        "x": 1560,
+        "y": 890,
+        "r": 0,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 112,
+  "sceneFps": 15,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "mist"
+          ],
+          [
+            0.45,
+            "steel"
+          ],
+          [
+            1,
+            "deep"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          1500,
+          -100
+        ],
+        "angle": 105,
+        "spread": 30,
+        "count": 6,
+        "color": "white",
+        "alpha": 0.1,
+        "sway": 1.5,
+        "width": 4
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "slate",
+        "alpha": 0.55,
+        "base": 880,
+        "height": 380,
+        "seed": 1
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                -100,
+                560
+              ],
+              [
+                2000,
+                540
+              ],
+              [
+                2000,
+                572
+              ],
+              [
+                -100,
+                592
+              ]
+            ],
+            "color": "deep",
+            "alpha": 0.8
+          }
+        ]
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "deep",
+        "alpha": 0.95,
+        "base": 1100,
+        "height": 520,
+        "seed": 6
+      },
+      {
+        "type": "particles",
+        "count": 30,
+        "colors": [
+          "white"
+        ],
+        "size": [
+          8,
+          16
+        ],
+        "shape": "glow",
+        "vx": 10,
+        "vy": 0,
+        "alpha": 0.12
+      },
+      {
+        "type": "eq",
+        "color": "rgba(238,243,246,.28)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "vignette",
+        "strength": 0.45
+      },
+      {
+        "type": "scanlines",
+        "gap": 4,
+        "alpha": 0.05
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "mist"
+          ],
+          [
+            0.45,
+            "steel"
+          ],
+          [
+            1,
+            "deep"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          1500,
+          -100
+        ],
+        "angle": 105,
+        "spread": 30,
+        "count": 6,
+        "color": "white",
+        "alpha": 0.1,
+        "sway": 1.5,
+        "width": 4
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "slate",
+        "alpha": 0.55,
+        "base": 880,
+        "height": 380,
+        "seed": 1
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                -100,
+                560
+              ],
+              [
+                2000,
+                540
+              ],
+              [
+                2000,
+                572
+              ],
+              [
+                -100,
+                592
+              ]
+            ],
+            "color": "deep",
+            "alpha": 0.8
+          }
+        ]
+      },
+      {
+        "type": "silhouette",
+        "kind": "pines",
+        "color": "deep",
+        "alpha": 0.95,
+        "base": 1100,
+        "height": 520,
+        "seed": 6
+      },
+      {
+        "type": "particles",
+        "count": 30,
+        "colors": [
+          "white"
+        ],
+        "size": [
+          8,
+          16
+        ],
+        "shape": "glow",
+        "vx": 10,
+        "vy": 0,
+        "alpha": 0.12
+      },
+      {
+        "type": "vignette",
+        "strength": 0.45
+      },
+      {
+        "type": "scanlines",
+        "gap": 4,
+        "alpha": 0.05
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.3)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 0,
+    "pow": 1,
+    "y0": 290,
+    "dy": 78,
+    "r0": 0,
+    "dr": 0
+  }
+}
