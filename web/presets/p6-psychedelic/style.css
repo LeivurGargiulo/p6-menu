@@ -26,6 +26,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Gr
 #bg.custom::after{display:none}
 #tint{background:linear-gradient(115deg,var(--yellow) 0%,var(--orange) 45%,var(--amber) 100%);opacity:0;transition:opacity .3s;pointer-events:none}
 body[data-screen="menu"] #tint{opacity:.86}
+/* con fondo propio: velo naranja mucho más suave y casi sin desenfoque, para que se vea la imagen */
+body.has-bg[data-screen="menu"] #tint{opacity:.22}
+body.has-bg[data-screen="menu"] #bg{filter:blur(1.5px) saturate(1.1)}
 body[data-screen="menu"] #bg{filter:blur(7px) saturate(1.1)}
 body[data-screen="list"] #bg,body[data-screen="list"] #tint{opacity:0}
 #fx{pointer-events:none}

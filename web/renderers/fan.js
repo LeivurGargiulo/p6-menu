@@ -35,7 +35,7 @@ addEventListener("resize", fit); fit();
 
 let bgVideo = null;
 if (C.background) {
-  const b = $("#bg"); b.classList.add("custom");
+  const b = $("#bg"); b.classList.add("custom"); document.body.classList.add("has-bg");
   if (/\.(mp4|webm)(\?|$)/i.test(C.background)) {            // vídeo: en bucle, sin sonido
     bgVideo = document.createElement("video");
     Object.assign(bgVideo, { src: C.background, muted: true, loop: true, autoplay: true, playsInline: true });
