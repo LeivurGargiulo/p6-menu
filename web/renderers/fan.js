@@ -145,13 +145,17 @@ function buildMenu() {
 function fitMenuText() {
   const wasHidden = getComputedStyle($("#menu")).display === "none";
   if (wasHidden) { $("#menu").style.display = "block"; }
+  // Todos los títulos del mismo tamaño: el mayor que quepa en el hueco de cada uno (ancho) y respete la altura libre entre vecinas.
+  let fs = (C.preset && C.preset.titleMax) || 160;   // tamaño único de los títulos (tope del preset)
   itemEls.forEach((el, i) => {
     el.style.fontSize = "100px";
     const w = [...el.querySelectorAll(".L")].reduce((a, s) => a + s.offsetWidth, 0);
-    // Tope también por la altura libre hasta las vecinas (palabras largas en español, p. ej. «MÚSICA», se pisaban).
-    const yy = j => SLOTS[slotOf(j)].y, gap = Math.min(i > 0 ? yy(i) - yy(i - 1) : 1e9, i < itemEls.length - 1 ? yy(i + 1) - yy(i) : 1e9);
-    el.style.fontSize = Math.max(58, Math.min(175, gap * 1.0, 100 * SLOTS[slotOf(i)].w / (w || 1))) + "px";
-    el.style.visibility = "";
+    const yy = j => slotAt(j).y, gap = Math.min(i > 0 ? yy(i) - yy(i - 1) : 1e9, i < itemEls.length - 1 ? yy(i + 1) - yy(i) : 1e9);
+    fs = Math.min(fs, gap * 1.3, 150 * slotAt(i).w / (w || 1));   // apretado como la v1: las letras casi se tocan
+  });
+  fs = Math.max(58, fs);
+  itemEls.forEach((el, i) => {
+    el.style.fontSize = fs + "px"; el.style.visibility = "";
   });
   if (wasHidden) $("#menu").style.display = "";
 }
