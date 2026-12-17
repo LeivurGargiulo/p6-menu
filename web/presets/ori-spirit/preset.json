@@ -1,0 +1,360 @@
+{
+  "id": "ori-spirit",
+  "name": "Espíritu del bosque",
+  "description": "Bosque azul con espíritus de luz flotando",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "700",
+    "style": "normal"
+  },
+  "palette": {
+    "deep": "#060f33",
+    "blue": "#1a45b0",
+    "sky": "#3d8bff",
+    "spirit": "#c9efff",
+    "glow": "#7fd0ff",
+    "violet": "#8f7bff",
+    "white": "#f4fcff"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#f4fcff",
+    "ink-sel": "#c9efff",
+    "dark": "#060f33",
+    "bg-base": "#060f33",
+    "item-weight": "700",
+    "item-shadow": "0 0 7px rgba(127,208,255,.5)",
+    "item-sel-shadow": "0 0 11px rgba(201,239,255,.9)",
+    "desc-c": "#7fd0ff",
+    "clock-c": "#f4fcff",
+    "clock-shadow": "0 0 15px rgba(127,208,255,.7)",
+    "clock-size": "230px",
+    "date-c": "#c9efff",
+    "date-shadow": "0 0 7px rgba(127,208,255,.6)",
+    "wx-c": "#c9efff",
+    "wx-shadow": "0 0 6px rgba(127,208,255,.6)",
+    "clock-rot": "0deg",
+    "title-c": "#f4fcff",
+    "title-shadow": "0 0 14px rgba(127,208,255,.8)",
+    "title-rot": "0deg",
+    "tab-bg": "rgba(6,15,51,.7)",
+    "tab-bd": "#7fd0ff",
+    "tab-c": "#f4fcff",
+    "tab-radius": "40px",
+    "tab-rot": "0deg",
+    "row-c": "#f4fcff",
+    "row-shadow": "0 0 6px rgba(6,15,51,.8)",
+    "row-radius": "40px",
+    "row-sel-bg": "rgba(201,239,255,.92)",
+    "row-sel-bd": "#7fd0ff",
+    "row-sel-c": "#060f33",
+    "row-sel-shadow": "0 0 17px rgba(127,208,255,.6)",
+    "detail-shadow": "0 0 13px rgba(127,208,255,.8)",
+    "detail-sub-c": "#c9efff",
+    "detail-rot": "0deg",
+    "big-bd": "#c9efff",
+    "key-c": "#060f33",
+    "toast-bg": "#f4fcff",
+    "toast-c": "#060f33",
+    "toast-bd": "#7fd0ff",
+    "wipe-line": "#7fd0ff",
+    "bob-rot": "-.8deg"
+  },
+  "background": "",
+  "wipe": {
+    "type": "fade",
+    "color": "deep"
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1500,
+        "y": 200,
+        "r": -3,
+        "w": 760
+      },
+      {
+        "x": 1545,
+        "y": 340,
+        "r": -2,
+        "w": 760
+      },
+      {
+        "x": 1575,
+        "y": 480,
+        "r": -1,
+        "w": 760
+      },
+      {
+        "x": 1585,
+        "y": 620,
+        "r": 1,
+        "w": 760
+      },
+      {
+        "x": 1575,
+        "y": 760,
+        "r": 2,
+        "w": 760
+      },
+      {
+        "x": 1545,
+        "y": 900,
+        "r": 3,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 112,
+  "sceneFps": 15,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "deep"
+          ],
+          [
+            0.55,
+            "#10308a"
+          ],
+          [
+            1,
+            "blue"
+          ]
+        ]
+      },
+      {
+        "type": "gradient",
+        "kind": "radial",
+        "cx": 700,
+        "cy": 900,
+        "r": 900,
+        "stops": [
+          [
+            0,
+            "rgba(127,208,255,.55)"
+          ],
+          [
+            1,
+            "rgba(127,208,255,0)"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          960,
+          -100
+        ],
+        "angle": 90,
+        "spread": 80,
+        "count": 10,
+        "color": "spirit",
+        "alpha": 0.09,
+        "sway": 3,
+        "width": 4
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "deep",
+        "alpha": 0.85,
+        "base": 1130,
+        "height": 260,
+        "seed": 6
+      },
+      {
+        "type": "particles",
+        "count": 90,
+        "colors": [
+          "spirit",
+          "glow",
+          "violet"
+        ],
+        "size": [
+          1.5,
+          4.5
+        ],
+        "shape": "glow",
+        "vy": -14,
+        "vx": 4,
+        "sway": 25,
+        "twinkle": 1.3,
+        "alpha": 0.85
+      },
+      {
+        "type": "eq",
+        "color": "rgba(201,239,255,.3)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "vignette",
+        "strength": 0.4
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "deep"
+          ],
+          [
+            0.55,
+            "#10308a"
+          ],
+          [
+            1,
+            "blue"
+          ]
+        ]
+      },
+      {
+        "type": "gradient",
+        "kind": "radial",
+        "cx": 700,
+        "cy": 900,
+        "r": 900,
+        "stops": [
+          [
+            0,
+            "rgba(127,208,255,.55)"
+          ],
+          [
+            1,
+            "rgba(127,208,255,0)"
+          ]
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          960,
+          -100
+        ],
+        "angle": 90,
+        "spread": 80,
+        "count": 10,
+        "color": "spirit",
+        "alpha": 0.09,
+        "sway": 3,
+        "width": 4
+      },
+      {
+        "type": "silhouette",
+        "kind": "hills",
+        "color": "deep",
+        "alpha": 0.85,
+        "base": 1130,
+        "height": 260,
+        "seed": 6
+      },
+      {
+        "type": "particles",
+        "count": 90,
+        "colors": [
+          "spirit",
+          "glow",
+          "violet"
+        ],
+        "size": [
+          1.5,
+          4.5
+        ],
+        "shape": "glow",
+        "vy": -14,
+        "vx": 4,
+        "sway": 25,
+        "twinkle": 1.3,
+        "alpha": 0.85
+      },
+      {
+        "type": "vignette",
+        "strength": 0.4
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.25)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 120,
+    "pow": 1.4,
+    "y0": 290,
+    "dy": 78,
+    "r0": -2,
+    "dr": 3
+  }
+}
