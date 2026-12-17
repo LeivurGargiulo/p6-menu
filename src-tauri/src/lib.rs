@@ -203,7 +203,13 @@ pub fn sync_monitors(app: &AppHandle) {
             match built {
                 Ok(w) => {
                     place_overlay(&w);
-                    set_no_activate(&w, true);
+                    // Si se está editando (ventanas arriba), la nueva ventana nace arriba también.
+                    let raised = app.state::<Raised>().0.load(Ordering::SeqCst);
+                    set_no_activate(&w, !raised);
+                    if raised {
+                        let _ = w.set_always_on_bottom(false);
+                        let _ = w.set_always_on_top(true);
+                    }
                     let _ = w.show();
                 }
                 Err(e) => log::error!("ventana {label}: {e}"),

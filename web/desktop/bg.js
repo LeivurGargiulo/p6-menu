@@ -92,6 +92,7 @@
   function videoBg(root, cfg) {
     const v = el("video", { src: D.wallUrl(cfg.pkg, cfg.file), muted: true, loop: true, autoplay: true, playsInline: true });
     v.style.objectFit = cfg.fit || "cover"; v.playbackRate = +cfg.speed || 1; root.append(v);
+    v.onerror = () => D.toast("No se puede reproducir este vídeo (códec no admitido). Prueba con MP4 H.264 o WebM.", 7000);
     v.play().catch(() => {});
     return {
       setPaused(p) { if (p) v.pause(); else v.play().catch(() => {}); },

@@ -125,7 +125,7 @@
       ui().append(menu);
     };
     const bg = el("button", { textContent: "🖼 Fondo" });
-    bg.onclick = () => { select(null); tab = tab || "shaders"; drawPanel(true); };
+    bg.onclick = () => { select(null); const t = bgOf().type; tab = t === "shader" || t === "none" ? "shaders" : t === "web" ? "we" : "file"; drawPanel(true); };
     const grid = el("label", {}, [Object.assign(el("input", { type: "checkbox", checked: snap }), { onchange: e => { snap = e.target.checked; } }), "Cuadrícula"]);
     const done = el("button", { className: "primary", textContent: "✔ Listo (Esc)", onclick: () => exit(true) });
     const info = el("span", { style: "color:#8fb0e8", textContent: `Monitor: ${S().key}` });
@@ -135,15 +135,15 @@
 
   // ------------------------------------------------------------------ panel lateral
   let bgPanel = false, dockLeft = false;
+  function mount(p) {                                   // panel acoplado a la derecha o a la izquierda (⇄) para no tapar widgets
+      p.classList.toggle("left", dockLeft);
+      p.prepend(el("button", { textContent: dockLeft ? "⇨" : "⇦", title: "Mover el panel al otro lado", style: "position:absolute;top:10px;right:10px", onclick: () => { dockLeft = !dockLeft; drawPanel(); } }));
+      p.style.position = "fixed"; ui().append(p);
+  }
   function drawPanel(forceBg) {
     if (forceBg) bgPanel = true; else if (sel) bgPanel = false;
     if (panel) { panel.remove(); panel = null; }
     if (!D.editing) return;
-    const mount = p => {                                   // panel acoplado a la derecha o a la izquierda (⇄) para no tapar widgets
-      p.classList.toggle("left", dockLeft);
-      p.prepend(el("button", { textContent: dockLeft ? "⇨" : "⇦", title: "Mover el panel al otro lado", style: "position:absolute;top:10px;right:10px", onclick: () => { dockLeft = !dockLeft; drawPanel(); } }));
-      p.style.position = "fixed"; ui().append(p);
-    };
     if (sel) return drawWidgetPanel();
     if (bgPanel) return drawBgPanel();
     panel = el("div", { className: "pn" }, [el("h3", { textContent: "Edición del escritorio" }),

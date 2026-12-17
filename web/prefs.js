@@ -37,6 +37,18 @@
   const text = (get, set, ph = "") => { const i = el("input", { type: "text", value: get() || "", placeholder: ph }); i.oninput = () => set(i.value); return i; };
   const section = (title, ...kids) => el("section", {}, [el("h2", { textContent: title }), ...kids]);
 
+  // ---- modo: Menú (el de siempre) o Escritorio (fondo animado con widgets, un diseño por monitor). Se aplica al instante.
+  let deskCfg = {};
+  try { deskCfg = JSON.parse(await T.core.invoke("get_desktop_config")); } catch {}
+  const modeSel = select([["menu", "Menú (estilo Persona)"], ["desktop", "Escritorio (fondo animado con widgets)"]], deskCfg.mode || "menu", async v => {
+    try { await T.core.invoke("set_mode", { mode: v }); say(v === "desktop" ? "Modo Escritorio activado." : "Modo Menú activado.", "ok"); } catch (e) { say(String(e), "err"); }
+  });
+  const editBtn = el("button", { textContent: "Editar el escritorio…", className: "primary" });
+  editBtn.onclick = async () => { try { await T.core.invoke("enter_edit"); say("Edición abierta en pantalla. Pulsa «Listo» o Esc para terminar.", "ok"); } catch (e) { say(String(e), "err"); } };
+  const secMode = section("Modo",
+    row("Qué se muestra", modeSel, "Cambiar de modo se aplica al instante, sin pulsar Guardar. También desde el icono de la bandeja."),
+    row("Widgets y fondo", editBtn, "Arrastra y redimensiona relojes, clima, lanzador, música… y elige el fondo animado (shaders, vídeo, páginas web, Wallpaper Engine). Cada monitor tiene su propio diseño."));
+
   // ---- aspecto
   const secLook = section("Aspecto",
     row("Estilo", select(presets.map(p => [p.id, p.name]), cfg.preset, v => cfg.preset = v)),
@@ -148,7 +160,7 @@
     row("Panel de desarrollo", check(() => !!cfg.dev, v => cfg.dev = v),
       "Muestra datos técnicos (GPU, fps, pausa, audio) sobre el menú. Solo para diagnóstico."));
 
-  app.replaceChildren(secLook, secBg, secWidgets, secPerf, secFav, secSys, secDev);
+  app.replaceChildren(secMode, secLook, secBg, secWidgets, secPerf, secFav, secSys, secDev);
 
   // ---- guardar / restablecer
   $("#save").onclick = async () => {
