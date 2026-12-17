@@ -1,0 +1,424 @@
+{
+  "id": "lumiere-docks",
+  "name": "Muelle nocturno",
+  "description": "Muelle de noche con farolas y luna sobre el agua",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "600",
+    "style": "normal"
+  },
+  "palette": {
+    "night": "#050c1e",
+    "navy": "#0d2146",
+    "sea": "#173a68",
+    "moon": "#d6e8ff",
+    "lamp": "#ffb457",
+    "warm": "#ff8a3d",
+    "ink": "#eaf2ff"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#eaf2ff",
+    "ink-sel": "#ffb457",
+    "dark": "#050c1e",
+    "bg-base": "#050c1e",
+    "item-shadow": "0 2px 7px rgba(0,0,0,.75)",
+    "item-sel-shadow": "0 2px 9px rgba(255,138,61,.55)",
+    "desc-c": "#ffb457",
+    "clock-c": "#eaf2ff",
+    "clock-shadow": "0 4px 12px rgba(0,0,0,.6)",
+    "date-c": "#ffb457",
+    "date-shadow": "0 2px 6px rgba(0,0,0,.6)",
+    "wx-c": "#d6e8ff",
+    "wx-shadow": "0 2px 6px rgba(0,0,0,.7)",
+    "clock-rot": "0deg",
+    "clock-size": "230px",
+    "title-c": "#eaf2ff",
+    "title-shadow": "0 3px 10px rgba(0,0,0,.7)",
+    "title-rot": "0deg",
+    "tab-bg": "rgba(5,12,30,.78)",
+    "tab-bd": "#ffb457",
+    "tab-c": "#eaf2ff",
+    "tab-radius": "30px",
+    "tab-rot": "0deg",
+    "row-c": "#eaf2ff",
+    "row-shadow": "0 2px 6px rgba(0,0,0,.75)",
+    "row-radius": "30px",
+    "row-sel-bg": "rgba(255,180,87,.92)",
+    "row-sel-bd": "#ffb457",
+    "row-sel-c": "#050c1e",
+    "row-sel-shadow": "0 6px 14px rgba(255,138,61,.35)",
+    "detail-shadow": "0 3px 10px rgba(0,0,0,.7)",
+    "detail-sub-c": "#ffb457",
+    "detail-rot": "0deg",
+    "key-c": "#050c1e",
+    "toast-bg": "#050c1e",
+    "toast-c": "#eaf2ff",
+    "toast-bd": "#ffb457",
+    "wipe-line": "#ffb457",
+    "bob-rot": "0deg"
+  },
+  "background": "",
+  "wipe": {
+    "type": "fade",
+    "color": "night"
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1540,
+        "y": 190,
+        "r": -1,
+        "w": 760
+      },
+      {
+        "x": 1540,
+        "y": 330,
+        "r": -1,
+        "w": 760
+      },
+      {
+        "x": 1540,
+        "y": 470,
+        "r": -1,
+        "w": 760
+      },
+      {
+        "x": 1540,
+        "y": 610,
+        "r": -1,
+        "w": 760
+      },
+      {
+        "x": 1540,
+        "y": 750,
+        "r": -1,
+        "w": 760
+      },
+      {
+        "x": 1540,
+        "y": 890,
+        "r": -1,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 110,
+  "sceneFps": 15,
+  "bob": false,
+  "beat": false,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "night"
+          ],
+          [
+            0.5,
+            "navy"
+          ],
+          [
+            1,
+            "sea"
+          ]
+        ]
+      },
+      {
+        "type": "circles",
+        "items": [
+          {
+            "x": 470,
+            "y": 420,
+            "r": 300,
+            "color": "moon",
+            "alpha": 0.05
+          },
+          {
+            "x": 470,
+            "y": 420,
+            "r": 180,
+            "color": "moon",
+            "alpha": 0.08
+          },
+          {
+            "x": 470,
+            "y": 420,
+            "r": 90,
+            "color": "moon",
+            "alpha": 0.95
+          }
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          470,
+          420
+        ],
+        "angle": 80,
+        "spread": 40,
+        "count": 8,
+        "color": "moon",
+        "alpha": 0.08,
+        "sway": 2
+      },
+      {
+        "type": "silhouette",
+        "kind": "city",
+        "color": "night",
+        "alpha": 0.9,
+        "base": 780,
+        "height": 170,
+        "seed": 3
+      },
+      {
+        "type": "bands",
+        "angle": 0,
+        "drift": 6,
+        "items": [
+          {
+            "color": "moon",
+            "at": 0.76,
+            "size": 3,
+            "alpha": 0.15,
+            "speed": 1
+          },
+          {
+            "color": "moon",
+            "at": 0.82,
+            "size": 3,
+            "alpha": 0.12,
+            "speed": 1.6
+          },
+          {
+            "color": "moon",
+            "at": 0.9,
+            "size": 4,
+            "alpha": 0.1,
+            "speed": 2.2
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 16,
+        "colors": [
+          "lamp",
+          "warm"
+        ],
+        "size": [
+          3,
+          5
+        ],
+        "shape": "glow",
+        "vy": 0,
+        "twinkle": 1.6,
+        "alpha": 0.9
+      },
+      {
+        "type": "eq",
+        "color": "rgba(214,232,255,.22)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "vignette",
+        "strength": 0.55
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          [
+            0,
+            "night"
+          ],
+          [
+            0.5,
+            "navy"
+          ],
+          [
+            1,
+            "sea"
+          ]
+        ]
+      },
+      {
+        "type": "circles",
+        "items": [
+          {
+            "x": 470,
+            "y": 420,
+            "r": 300,
+            "color": "moon",
+            "alpha": 0.05
+          },
+          {
+            "x": 470,
+            "y": 420,
+            "r": 180,
+            "color": "moon",
+            "alpha": 0.08
+          },
+          {
+            "x": 470,
+            "y": 420,
+            "r": 90,
+            "color": "moon",
+            "alpha": 0.95
+          }
+        ]
+      },
+      {
+        "type": "rays",
+        "origin": [
+          470,
+          420
+        ],
+        "angle": 80,
+        "spread": 40,
+        "count": 8,
+        "color": "moon",
+        "alpha": 0.08,
+        "sway": 2
+      },
+      {
+        "type": "silhouette",
+        "kind": "city",
+        "color": "night",
+        "alpha": 0.9,
+        "base": 780,
+        "height": 170,
+        "seed": 3
+      },
+      {
+        "type": "bands",
+        "angle": 0,
+        "drift": 6,
+        "items": [
+          {
+            "color": "moon",
+            "at": 0.76,
+            "size": 3,
+            "alpha": 0.15,
+            "speed": 1
+          },
+          {
+            "color": "moon",
+            "at": 0.82,
+            "size": 3,
+            "alpha": 0.12,
+            "speed": 1.6
+          },
+          {
+            "color": "moon",
+            "at": 0.9,
+            "size": 4,
+            "alpha": 0.1,
+            "speed": 2.2
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 16,
+        "colors": [
+          "lamp",
+          "warm"
+        ],
+        "size": [
+          3,
+          5
+        ],
+        "shape": "glow",
+        "vy": 0,
+        "twinkle": 1.6,
+        "alpha": 0.9
+      },
+      {
+        "type": "vignette",
+        "strength": 0.55
+      },
+      {
+        "type": "gradient",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "rgba(0,0,0,0.3)"
+          ],
+          [
+            1,
+            "rgba(0,0,0,0)"
+          ]
+        ]
+      }
+    ]
+  },
+  "list": {
+    "x0": 700,
+    "dx": 0,
+    "pow": 1,
+    "y0": 290,
+    "dy": 78,
+    "r0": 0,
+    "dr": 0
+  }
+}
