@@ -1,0 +1,338 @@
+{
+  "id": "p3-reload",
+  "name": "P3 Reload",
+  "description": "Menú de pausa azul marino con paneles diagonales",
+  "font": {
+    "file": "fonts/font.ttf",
+    "weight": "800",
+    "style": "italic"
+  },
+  "palette": {
+    "navy": "#06184d",
+    "blue": "#1a56e8",
+    "sky": "#2fa8ff",
+    "cyan": "#8fe6ff",
+    "white": "#f4fbff",
+    "ink": "#0a2a8f"
+  },
+  "theme": {
+    "font": "\"PresetFont\",system-ui,sans-serif",
+    "ink": "#ffffff",
+    "ink-sel": "#0a2a8f",
+    "dark": "#06184d",
+    "bg-base": "#06184d",
+    "item-case": "uppercase",
+    "item-spacing": ".02em",
+    "item-shadow": "3px 3px 0 rgba(6,24,77,.8)",
+    "item-sel-shadow": "none",
+    "desc-c": "#8fe6ff",
+    "clock-c": "#0a2a8f",
+    "clock-shadow": "6px 6px 0 rgba(47,168,255,.45)",
+    "date-c": "#0a2a8f",
+    "date-shadow": "none",
+    "wx-c": "#0a2a8f",
+    "wx-shadow": "none",
+    "clock-rot": "-4deg",
+    "title-c": "#ffffff",
+    "title-shadow": "5px 5px 0 #06184d",
+    "title-rot": "-6deg",
+    "tab-bg": "#f4fbff",
+    "tab-bd": "#2fa8ff",
+    "tab-c": "#0a2a8f",
+    "tab-radius": "0px",
+    "tab-rot": "-3deg",
+    "row-c": "#ffffff",
+    "row-shadow": "2px 2px 0 #06184d",
+    "row-radius": "0px",
+    "row-sel-bg": "#f4fbff",
+    "row-sel-bd": "#2fa8ff",
+    "row-sel-c": "#0a2a8f",
+    "row-sel-shadow": "6px 6px 0 #06184d",
+    "ic-radius": "0px",
+    "big-radius": "0px",
+    "big-bd": "#f4fbff",
+    "detail-shadow": "5px 5px 0 #06184d",
+    "detail-sub-c": "#8fe6ff",
+    "key-bg": "#f4fbff",
+    "key-c": "#0a2a8f",
+    "toast-c": "#0a2a8f",
+    "toast-bd": "#2fa8ff",
+    "wipe-line": "#f4fbff",
+    "detail-rot": "-4deg"
+  },
+  "background": "",
+  "wipe": {
+    "colors": [
+      "white",
+      "sky",
+      "blue",
+      "navy",
+      "white"
+    ]
+  },
+  "layouts": {
+    "6": [
+      {
+        "x": 1620,
+        "y": 190,
+        "r": -9,
+        "w": 760
+      },
+      {
+        "x": 1510,
+        "y": 340,
+        "r": -9,
+        "w": 760
+      },
+      {
+        "x": 1400,
+        "y": 490,
+        "r": -9,
+        "w": 760
+      },
+      {
+        "x": 1290,
+        "y": 640,
+        "r": -9,
+        "w": 760
+      },
+      {
+        "x": 1180,
+        "y": 790,
+        "r": -9,
+        "w": 760
+      },
+      {
+        "x": 1070,
+        "y": 940,
+        "r": -9,
+        "w": 760
+      }
+    ]
+  },
+  "titleMax": 116,
+  "sceneFps": 20,
+  "bob": false,
+  "beat": true,
+  "slots": [
+    {
+      "x": 1500,
+      "y": 150,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 290,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 430,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 570,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 710,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 850,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 990,
+      "r": 0,
+      "w": 760
+    },
+    {
+      "x": 1500,
+      "y": 1130,
+      "r": 0,
+      "w": 760
+    }
+  ],
+  "scene": {
+    "menu": [
+      {
+        "type": "gradient",
+        "angle": 120,
+        "stops": [
+          [
+            0,
+            "navy"
+          ],
+          [
+            0.55,
+            "#0f3fc0"
+          ],
+          [
+            1,
+            "blue"
+          ]
+        ]
+      },
+      {
+        "type": "bands",
+        "angle": -24,
+        "items": [
+          {
+            "color": "sky",
+            "at": 0.36,
+            "size": 80,
+            "alpha": 0.85
+          },
+          {
+            "color": "white",
+            "at": 0.42,
+            "size": 12,
+            "alpha": 0.9
+          },
+          {
+            "color": "cyan",
+            "at": 0.62,
+            "size": 34,
+            "alpha": 0.35
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 70,
+        "colors": [
+          "white",
+          "cyan"
+        ],
+        "size": [
+          2,
+          7
+        ],
+        "vy": -26,
+        "sway": 14,
+        "alpha": 0.5
+      },
+      {
+        "type": "polygons",
+        "items": [
+          {
+            "pts": [
+              [
+                -300,
+                640
+              ],
+              [
+                880,
+                400
+              ],
+              [
+                980,
+                1300
+              ],
+              [
+                -300,
+                1300
+              ]
+            ],
+            "color": "white",
+            "alpha": 0.96
+          }
+        ]
+      },
+      {
+        "type": "eq",
+        "color": "rgba(255,255,255,.35)",
+        "alpha": 0.3,
+        "height": 130,
+        "square": false
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      }
+    ],
+    "list": [
+      {
+        "type": "gradient",
+        "angle": 120,
+        "stops": [
+          [
+            0,
+            "navy"
+          ],
+          [
+            0.55,
+            "#0f3fc0"
+          ],
+          [
+            1,
+            "blue"
+          ]
+        ]
+      },
+      {
+        "type": "bands",
+        "angle": -24,
+        "items": [
+          {
+            "color": "sky",
+            "at": 0.36,
+            "size": 80,
+            "alpha": 0.85
+          },
+          {
+            "color": "white",
+            "at": 0.42,
+            "size": 12,
+            "alpha": 0.9
+          },
+          {
+            "color": "cyan",
+            "at": 0.62,
+            "size": 34,
+            "alpha": 0.35
+          }
+        ]
+      },
+      {
+        "type": "particles",
+        "count": 70,
+        "colors": [
+          "white",
+          "cyan"
+        ],
+        "size": [
+          2,
+          7
+        ],
+        "vy": -26,
+        "sway": 14,
+        "alpha": 0.5
+      },
+      {
+        "type": "grain",
+        "alpha": 0.05
+      }
+    ]
+  },
+  "list": {
+    "x0": 720,
+    "dx": 300,
+    "pow": 1.4,
+    "y0": 300,
+    "dy": 78,
+    "r0": -6,
+    "dr": 0
+  }
+}
