@@ -47,8 +47,97 @@ pub fn reset_user_config(app: AppHandle) -> Result<(), String> {
     let d = dir(&app)?;
     let _ = fs::remove_file(d.join("user.json"));
     let _ = fs::remove_dir_all(d.join("backgrounds"));
+    let _ = fs::remove_file(d.join("desktop.json"));
+    let _ = fs::remove_dir_all(d.join("wallpapers"));
     let _ = app.emit("config-changed", ());
+    crate::sync_monitors(&app);
     Ok(())
+}
+
+// ------------------------------------------------------------------------------------ modo Escritorio
+// `desktop.json` aparte de `user.json`: { "mode": "menu"|"desktop", "monitors": { "<monitor>": { "bg": {...}, "widgets": [...] } } }
+// Cada monitor tiene su propia ventana y las guarda por separado, por eso hay un cerrojo y una fusión en Rust.
+
+static DESK_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn read_desktop(app: &AppHandle) -> serde_json::Value {
+    dir(app)
+        .ok()
+        .and_then(|d| fs::read_to_string(d.join("desktop.json")).ok())
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .filter(|v: &serde_json::Value| v.is_object())
+        .unwrap_or_else(|| serde_json::json!({}))
+}
+
+fn write_desktop(app: &AppHandle, v: &serde_json::Value) -> Result<(), String> {
+    let d = dir(app)?;
+    fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+    let tmp = d.join("desktop.json.tmp");
+    fs::write(&tmp, v.to_string()).map_err(|e| e.to_string())?;
+    fs::rename(&tmp, d.join("desktop.json")).map_err(|e| e.to_string())
+}
+
+/// "menu" (por defecto) o "desktop".
+pub fn current_mode(app: &AppHandle) -> String {
+    match read_desktop(app).get("mode").and_then(|m| m.as_str()) {
+        Some("desktop") => "desktop".into(),
+        _ => "menu".into(),
+    }
+}
+
+#[tauri::command]
+pub fn get_desktop_config(app: AppHandle) -> String {
+    read_desktop(&app).to_string()
+}
+
+/// Guarda el fondo y los widgets de UN monitor sin tocar los de los demás.
+#[tauri::command]
+pub fn save_monitor_layout(app: AppHandle, key: String, json: String) -> Result<(), String> {
+    if json.len() > MAX_JSON || key.len() > 200 {
+        return Err("diseño demasiado grande".into());
+    }
+    let layout: serde_json::Value = serde_json::from_str(&json).map_err(|e| format!("JSON no válido: {e}"))?;
+    let _g = DESK_LOCK.lock().map_err(|e| e.to_string())?;
+    let mut v = read_desktop(&app);
+    v.as_object_mut().ok_or("desktop.json dañado")?
+        .entry("monitors")
+        .or_insert_with(|| serde_json::json!({}))
+        .as_object_mut()
+        .ok_or("desktop.json dañado")?
+        .insert(key, layout);
+    write_desktop(&app, &v)?;
+    // Limpia los fondos importados que ya no usa ningún monitor.
+    let mut used = std::collections::HashSet::new();
+    if let Some(ms) = v.get("monitors").and_then(|m| m.as_object()) {
+        for m in ms.values() {
+            if let Some(p) = m.pointer("/bg/pkg").and_then(|p| p.as_str()) {
+                used.insert(p.to_string());
+            }
+        }
+    }
+    crate::wall::gc(&app, &used);
+    Ok(())
+}
+
+/// Cambia entre modo Menú y modo Escritorio (recarga las ventanas y crea/cierra las de los otros monitores).
+pub fn set_mode_now(app: &AppHandle, mode: &str) -> Result<(), String> {
+    if mode != "menu" && mode != "desktop" {
+        return Err("modo no válido".into());
+    }
+    {
+        let _g = DESK_LOCK.lock().map_err(|e| e.to_string())?;
+        let mut v = read_desktop(app);
+        v["mode"] = serde_json::json!(mode);
+        write_desktop(app, &v)?;
+    }
+    let _ = app.emit("config-changed", ());
+    crate::sync_monitors(app);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn set_mode(app: AppHandle, mode: String) -> Result<(), String> {
+    set_mode_now(&app, &mode)
 }
 
 /// Copia el archivo elegido (imagen, GIF o vídeo) a la carpeta de la app y devuelve la ruta copiada.

@@ -14,22 +14,30 @@ pub static PAUSED: AtomicBool = AtomicBool::new(false);
 /// Rectángulo en pantalla: (izquierda, arriba, derecha, abajo), en píxeles físicos.
 pub type Area = (i32, i32, i32, i32);
 
+/// Áreas de trabajo de las ventanas activas (clave del monitor + rectángulo). Las actualiza `lib.rs`.
+static AREAS: std::sync::Mutex<Vec<(String, Area)>> = std::sync::Mutex::new(Vec::new());
+
+pub fn set_areas(areas: Vec<(String, Area)>) {
+    if let Ok(mut a) = AREAS.lock() {
+        *a = areas;
+    }
+}
+
 /// Mensaje de diagnóstico que el frontend muestra en su panel de depuración (tecla D).
 pub fn log(app: &AppHandle, msg: impl Into<String>) {
     let _ = app.emit("native-log", msg.into());
 }
 
-pub fn start(app: AppHandle, work_area: Option<Area>) {
+pub fn start(app: AppHandle) {
     spawn_sysinfo(app.clone());
     #[cfg(windows)]
     {
-        spawn_pause(app.clone(), work_area);
+        spawn_pause(app.clone());
         spawn_audio(app.clone());
         spawn_nowplaying(app);
     }
     #[cfg(not(windows))]
     {
-        let _ = work_area;
         log(&app, "pausa/audio/canción: solo en Windows");
     }
 }
@@ -80,17 +88,11 @@ fn spawn_sysinfo(app: AppHandle) {
 
 // ------------------------------------------------------------------------------------ pausa inteligente
 
-/// Por qué debe pausarse el menú ahora mismo (`None` = no pausar).
+/// Pausa global: pantalla completa (juegos, vídeo), modo presentación o sesión bloqueada.
 #[cfg(windows)]
-fn pause_reason(area: Option<Area>) -> Option<&'static str> {
-    use windows::Win32::Foundation::RECT;
-    use windows::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_CLOAKED};
-    use windows::Win32::System::Threading::GetCurrentProcessId;
+fn global_reason() -> Option<&'static str> {
     use windows::Win32::UI::Shell::*;
-    use windows::Win32::UI::WindowsAndMessaging::*;
-
     unsafe {
-        // 1) Pantalla completa (juegos, vídeo), modo presentación o sesión bloqueada.
         if let Ok(state) = SHQueryUserNotificationState() {
             if state == QUNS_NOT_PRESENT {
                 return Some("sesión bloqueada o salvapantallas");
@@ -99,9 +101,18 @@ fn pause_reason(area: Option<Area>) -> Option<&'static str> {
                 return Some("aplicación a pantalla completa");
             }
         }
+    }
+    None
+}
 
-        // 2) La ventana en primer plano tapa (casi) toda el área del menú.
-        let area = area?;
+/// Rectángulo de la ventana en primer plano si es una ventana "normal" de otra aplicación.
+#[cfg(windows)]
+fn foreground_rect() -> Option<windows::Win32::Foundation::RECT> {
+    use windows::Win32::Foundation::RECT;
+    use windows::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_CLOAKED};
+    use windows::Win32::System::Threading::GetCurrentProcessId;
+    use windows::Win32::UI::WindowsAndMessaging::*;
+    unsafe {
         let fg = GetForegroundWindow();
         if fg.is_invalid() || !IsWindowVisible(fg).as_bool() || IsIconic(fg).as_bool() {
             return None;
@@ -114,10 +125,7 @@ fn pause_reason(area: Option<Area>) -> Option<&'static str> {
         let mut class = [0u16; 64];
         let n = GetClassNameW(fg, &mut class) as usize;
         let class = String::from_utf16_lossy(&class[..n]);
-        if matches!(
-            class.as_str(),
-            "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd" | "SHELLDLL_DefView"
-        ) {
+        if matches!(class.as_str(), "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd" | "SHELLDLL_DefView") {
             return None; // escritorio o barra de tareas
         }
         let mut cloaked = 0u32;
@@ -126,29 +134,47 @@ fn pause_reason(area: Option<Area>) -> Option<&'static str> {
             return None; // ventana "fantasma" (apps UWP suspendidas)
         }
         let mut r = RECT::default();
-        if GetWindowRect(fg, &mut r).is_err() {
-            return None;
-        }
-        let (l, t, rr, b) = area;
-        let iw = (rr.min(r.right) - l.max(r.left)).max(0) as i64;
-        let ih = (b.min(r.bottom) - t.max(r.top)).max(0) as i64;
-        let total = ((rr - l).max(1) as i64) * ((b - t).max(1) as i64);
-        if iw * ih * 100 >= total * 95 {
-            return Some("una ventana tapa el menú");
-        }
-        None
+        GetWindowRect(fg, &mut r).ok()?;
+        Some(r)
     }
 }
 
+/// ¿La ventana tapa (casi) toda el área?
 #[cfg(windows)]
-fn spawn_pause(app: AppHandle, area: Option<Area>) {
-    std::thread::spawn(move || loop {
-        let reason = pause_reason(area);
-        let paused = reason.is_some();
-        if PAUSED.swap(paused, Ordering::SeqCst) != paused {
-            let _ = app.emit("pause-changed", serde_json::json!({ "paused": paused, "reason": reason }));
+fn covers(r: &windows::Win32::Foundation::RECT, area: Area) -> bool {
+    let (l, t, rr, b) = area;
+    let iw = (rr.min(r.right) - l.max(r.left)).max(0) as i64;
+    let ih = (b.min(r.bottom) - t.max(r.top)).max(0) as i64;
+    let total = ((rr - l).max(1) as i64) * ((b - t).max(1) as i64);
+    iw * ih * 100 >= total * 95
+}
+
+/// Estado de pausa: global (pantalla completa) o por monitor (una ventana lo tapa). `PAUSED` solo es `true`
+/// cuando no se ve ninguna ventana del menú: es lo que detiene los hilos de datos.
+#[cfg(windows)]
+fn spawn_pause(app: AppHandle) {
+    std::thread::spawn(move || {
+        let mut last = String::new();
+        loop {
+            let areas = AREAS.lock().map(|a| a.clone()).unwrap_or_default();
+            let reason = global_reason();
+            let fg = if reason.is_none() { foreground_rect() } else { None };
+            let covered: Vec<String> = match (&reason, &fg) {
+                (Some(_), _) => areas.iter().map(|(k, _)| k.clone()).collect(),
+                (None, Some(r)) => areas.iter().filter(|(_, a)| covers(r, *a)).map(|(k, _)| k.clone()).collect(),
+                _ => Vec::new(),
+            };
+            let reason = reason.or(if !areas.is_empty() && covered.len() == areas.len() { Some("una ventana tapa el menú") } else { None });
+            let paused = reason.is_some();
+            PAUSED.store(paused, Ordering::SeqCst);
+            let payload = serde_json::json!({ "paused": paused, "reason": reason, "covered": covered });
+            let s = payload.to_string();
+            if s != last {
+                let _ = app.emit("pause-changed", payload);
+                last = s;
+            }
+            std::thread::sleep(Duration::from_millis(700));
         }
-        std::thread::sleep(Duration::from_millis(700));
     });
 }
 
